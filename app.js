@@ -6,248 +6,248 @@
  */
 
 // Embedded fallback dataset (mirrors emails.json for standalone file:// operation)
-const EMBEDDED_EMAILS = [
-  {
-    "id": 1,
-    "company": "Stripe",
-    "role": "Staff Full-Stack Engineer",
-    "sender": "sarah.connor@stripe.com",
-    "subject": "Stripe Technical Interview Invitation — Round 2 (Systems Scaling)",
-    "date": "2026-10-31",
-    "daysAgo": 2,
-    "body": "Hi Alex,\n\nWe were really impressed by your initial technical screening! We would love to invite you to Round 2 of our interview process with our Engineering Director, David Zhang, and Principal Architect.\n\nThe discussion will focus on payment platform architecture, idempotency keys, and distributed system resilience.\n\nPlease pick a time on this link for a 45-minute Google Meet session: https://calendly.com/stripe-talent/alex-chen\n\nBest regards,\nSarah Connor | Stripe Talent Acquisition",
-    "salary": "$250k - $290k",
-    "location": "Remote (US/Global)"
-  },
-  {
-    "id": 2,
-    "company": "Global Tech Staffing Solutions",
-    "role": "Cloud Specialist (Immediate Offer)",
-    "sender": "hr.recruiter.globaltech@gmail.com",
-    "subject": "CONGRATULATIONS: Selected as Cloud Specialist ($140k/yr)",
-    "date": "2026-10-31",
-    "daysAgo": 2,
-    "body": "Dear Candidate,\n\nYou have been selected without technical interview due to urgent requirements on our client project. Your confirmed annual salary is $140,000.\n\nPlease note: candidates must deposit a mandatory refundable equipment & training fee of $150 (₹12,500) via Zelle or Crypto before our logistics team can courier the corporate Apple MacBook Pro M3.\n\nReply with payment slip immediately to claim your offer letter.",
-    "salary": "$140,000",
-    "location": "Remote"
-  },
-  {
-    "id": 3,
-    "company": "Google Cloud",
-    "role": "Solutions Architect (Enterprise)",
-    "sender": "recruiting@google.com",
-    "subject": "Update regarding your Google Cloud application",
-    "date": "2026-10-30",
-    "daysAgo": 3,
-    "body": "Hi Alex,\n\nThank you for taking the time to speak with our hiring team. After careful consideration, we have decided not to move forward with your candidacy for this particular role at this time.\n\nOur team was genuinely impressed by your deep background in Kubernetes and distributed systems. We will keep your resume on file for upcoming senior openings.\n\nWe wish you the very best in your search.",
-    "salary": "$210k - $260k",
-    "location": "Sunnyvale, CA / Hybrid"
-  },
-  {
-    "id": 4,
-    "company": "Infosys Offshore Career Desk",
-    "role": "Senior Consultant — Cloud Modernization",
-    "sender": "careers-verification@rediffmail.com",
-    "subject": "Urgent Document Verification for Background Screening (Mandatory)",
-    "date": "2026-10-29",
-    "daysAgo": 4,
-    "body": "Greetings Applicant,\n\nYour profile has been shortlisted from LinkedIn talent pool. Before scheduling an interview call with the Delivery Head, company compliance requires candidates to upload front and back scans of your Aadhaar card and PAN card, along with 6 months bank passbook copy for KYC background check.\n\nSend color scans to this email within 24 hours or your profile will be blacklisted.",
-    "salary": "₹28 - 35 LPA",
-    "location": "Bengaluru / Remote"
-  },
-  {
-    "id": 5,
-    "company": "Datadog",
-    "role": "Frontend Engineer (Platform)",
-    "sender": "no-reply@datadoghq.com",
-    "subject": "Thank you for applying to Datadog!",
-    "date": "2026-10-22",
-    "daysAgo": 11,
-    "body": "Hello Alex,\n\nWe have received your application for the Frontend Engineer (Platform) position. Our recruiting team will review your profile against our open requisitions and reach out if there is a match.\n\nYou can check the status of your application anytime in our Greenhouse candidate portal.\n\nBest regards,\nDatadog Talent Team",
-    "salary": "$180k - $220k",
-    "location": "New York / Remote"
-  },
-  {
-    "id": 6,
-    "company": "Figma",
-    "role": "Senior Product Designer / Engineer",
-    "sender": "recruiter-dave@figma.com",
-    "subject": "Invitation: Portfolio & Code Architecture Walkthrough at Figma",
-    "date": "2026-11-01",
-    "daysAgo": 1,
-    "body": "Hey Alex!\n\nLoved your open-source projects and component library on GitHub. Let's schedule a 60-minute session next Tuesday to walk through one of your system architectures and discuss our collaborative canvas engine.\n\nLooking forward to speaking!\n\nDave | Figma Engineering Recruiting",
-    "salary": "$220k - $260k",
-    "location": "San Francisco, CA"
-  },
-  {
-    "id": 7,
-    "company": "Notion Labs",
-    "role": "Lead Product Specialist",
-    "sender": "talent@makenotion.com",
-    "subject": "Official Offer Letter: Lead Product Specialist @ Notion Labs",
-    "date": "2026-11-02",
-    "daysAgo": 0,
-    "body": "Dear Alex,\n\nOn behalf of the entire Notion team, we are ecstatic to extend an offer of employment for the role of Lead Product Specialist!\n\nCompensation Summary:\n- Base Salary: $210,000 USD\n- Equity Grant: $180,000 RSU value (4-year vesting schedule)\n- Signing Incentive: $25,000 upfront\n\nYour official DocuSign agreement and benefits documentation are attached. Please review and sign by Friday.\n\nWelcome to Notion!",
-    "salary": "$210,000 Base + $180k Equity",
-    "location": "San Francisco / Remote"
-  },
-  {
-    "id": 8,
-    "company": "Amazon Web Services (AWS)",
-    "role": "Software Development Engineer II",
-    "sender": "aws-jobs@amazon.com",
-    "subject": "Application Status: Software Development Engineer II (Job ID: 29841)",
-    "date": "2026-10-18",
-    "daysAgo": 15,
-    "body": "Dear Candidate,\n\nThank you for your interest in Amazon Web Services. We are currently reviewing your qualifications against the requirements for this position. We appreciate your patience while this process is underway.\n\nDue to high volume, candidates will be notified once recruiter screening concludes.",
-    "salary": "$175k - $215k",
-    "location": "Seattle, WA"
-  },
-  {
-    "id": 9,
-    "company": "Airbnb",
-    "role": "Staff PM, Guest Experience",
-    "sender": "talent-acquisition@airbnb.com",
-    "subject": "Confirmation of receipt: Staff PM Application",
-    "date": "2026-10-15",
-    "daysAgo": 18,
-    "body": "Hi Alex,\n\nThanks for applying for the Staff PM, Guest Experience position. Our talent partner is currently evaluating candidates with our VP of Product.\n\nWe will get back to you with next steps soon.",
-    "salary": "$240k - $280k",
-    "location": "San Francisco, CA / Remote"
-  },
-  {
-    "id": 10,
-    "company": "Linear",
-    "role": "Principal PM / Developer Advocate",
-    "sender": "karri@linear.app",
-    "subject": "Linear Application: Principal PM",
-    "date": "2026-10-13",
-    "daysAgo": 20,
-    "body": "Hi Alex,\n\nYour background in high-velocity issue tracking and real-time collaboration fits what we are building at Linear. We are reviewing portfolios this month and will reach out if there is an alignment.\n\nBest,\nLinear Team",
-    "salary": "$230k - $270k",
-    "location": "Remote (Global)"
-  },
-  {
-    "id": 11,
-    "company": "Meta Platforms",
-    "role": "Production Engineer (Infra)",
-    "sender": "careers@meta.com",
-    "subject": "Interview Scheduling: Technical Phone Screen with Meta",
-    "date": "2026-10-31",
-    "daysAgo": 2,
-    "body": "Hi Alex,\n\nYour resume was referred to our Infrastructure Core team. We would like to schedule a 45-minute technical screen covering Linux kernel internals, troubleshooting, and Python/C++ automation.\n\nPlease select a timeslot here: https://meta.avature.net/portal/alex-chen\n\nMeta Recruiting",
-    "salary": "$210k - $250k",
-    "location": "Menlo Park, CA / Remote"
-  },
-  {
-    "id": 12,
-    "company": "Snowflake",
-    "role": "Senior Cloud Data Engineer",
-    "sender": "recruiting@snowflake.com",
-    "subject": "Your application to Snowflake",
-    "date": "2026-10-27",
-    "daysAgo": 6,
-    "body": "Hi Alex,\n\nThank you for applying to Snowflake! Our team has received your application and will review it shortly. You will hear from us if your skills match our open needs.\n\nSnowflake Talent Acquisition",
-    "salary": "$190k - $230k",
-    "location": "Bozeman, MT / Remote"
-  },
-  {
-    "id": 13,
-    "company": "Apex Career Accelerators",
-    "role": "Direct Placement — Enterprise Cloud Architect ($220k)",
-    "sender": "hiring.apexdesk@yahoo.com",
-    "subject": "URGENT: Direct Placement Offer Letter + Laptop Allocation",
-    "date": "2026-10-29",
-    "daysAgo": 4,
-    "body": "Dear Alex Chen,\n\nCongratulations! Apex Executive Desk has approved your candidacy for immediate client deployment. We do not require technical interviews because of your strong LinkedIn recommendations.\n\nTo lock your requisition ID and receive your corporate welcome kit, send a refundable compliance & anti-cheating assessment fee of $300 to our payroll officer via Zelle/PhonePe.\n\nFailure to submit receipt within 12 hours cancels the placement.",
-    "salary": "$220,000",
-    "location": "Remote"
-  },
-  {
-    "id": 14,
-    "company": "Microsoft Careers (Spoofed)",
-    "role": "Azure Systems Architect",
-    "sender": "hr-executive@micros0ft-careers.net",
-    "subject": "Selected for Microsoft Azure Architecture Team (Pre-Onboarding Form)",
-    "date": "2026-10-28",
-    "daysAgo": 5,
-    "body": "Dear Alex,\n\nMicrosoft Talent Acquisition is pleased to confirm your pre-selection for the Azure Cloud Platform group. Prior to issuing your employee ID and scheduling the team meet-and-greet, corporate compliance mandates submission of color copies of your PAN and Aadhaar cards, passport, and an advance courier insurance fee of $85.\n\nPlease reply with documents attached.",
-    "salary": "$240k - $280k",
-    "location": "Redmond, WA / Remote"
-  },
-  {
-    "id": 15,
-    "company": "Netflix",
-    "role": "Senior Distributed Systems Engineer",
-    "sender": "talent@netflix.com",
-    "subject": "Netflix Technical Chat: Content Delivery Network & Open Connect",
-    "date": "2026-10-29",
-    "daysAgo": 4,
-    "body": "Hi Alex,\n\nWe saw your blog post on distributed consensus and high-throughput streaming caches. We would love to chat informally for 30 minutes about our Open Connect team and recent architecture shifts.\n\nLet me know your availability for this Thursday or Friday!\n\nCheers,\nElena Rostova | Netflix Talent",
-    "salary": "$350k - $450k (All-Cash)",
-    "location": "Los Gatos, CA / Remote"
-  },
-  {
-    "id": 16,
-    "company": "Spotify",
-    "role": "Backend Engineer (Playback Core)",
-    "sender": "jobs@spotify.com",
-    "subject": "Thank you for applying to Spotify",
-    "date": "2026-10-26",
-    "daysAgo": 7,
-    "body": "Hej Alex,\n\nThanks for your interest in joining the band! We have received your application for Backend Engineer (Playback Core) and our talent team is currently reviewing your background.\n\nWe will be in touch with updates soon.\n\nBest,\nSpotify Talent Team",
-    "salary": "$185k - $225k",
-    "location": "Stockholm / New York"
-  },
-  {
-    "id": 17,
-    "company": "Ramp",
-    "role": "Product Engineer (Spend & Cards)",
-    "sender": "recruiter-mike@ramp.com",
-    "subject": "Your Ramp Application — Status Update",
-    "date": "2026-10-24",
-    "daysAgo": 9,
-    "body": "Hi Alex,\n\nThank you for giving us the opportunity to consider your background. We received an exceptionally high volume of applicants for Product Engineer (Spend & Cards), and we have decided not to move forward with your candidacy at this time.\n\nWe appreciate your interest in Ramp and wish you the best.",
-    "salary": "$200k - $240k",
-    "location": "New York, NY"
-  },
-  {
-    "id": 18,
-    "company": "Vercel",
-    "role": "Edge Runtime Engineer",
-    "sender": "careers@vercel.com",
-    "subject": "Update on your application for Edge Runtime Engineer",
-    "date": "2026-10-25",
-    "daysAgo": 8,
-    "body": "Hi Alex,\n\nThank you for your interest in Vercel and taking the time to apply. After reviewing your application, our team has chosen to pursue candidates whose background in Rust/V8 isolate runtimes more closely aligns with our immediate goals.\n\nWe wish you great success in your job search.",
-    "salary": "$210k - $250k",
-    "location": "Remote"
-  },
-  {
-    "id": 19,
-    "company": "Apple",
-    "role": "Senior CoreOS Systems Engineer",
-    "sender": "talent-recruiting@apple.com",
-    "subject": "Thank you for applying to Apple",
-    "date": "2026-10-20",
-    "daysAgo": 13,
-    "body": "Dear Alex,\n\nThank you for your interest in career opportunities at Apple. We have received your resume for the Senior CoreOS Systems Engineer opening. While your qualifications are impressive, we have filled this position with another candidate.\n\nWe encourage you to continue reviewing new opportunities on jobs.apple.com.",
-    "salary": "$220k - $270k",
-    "location": "Cupertino, CA"
-  },
-  {
-    "id": 20,
-    "company": "Anthropic",
-    "role": "Systems Infrastructure Engineer (Claude Inference)",
-    "sender": "careers@anthropic.com",
-    "subject": "Anthropic: Application Confirmation",
-    "date": "2026-10-28",
-    "daysAgo": 5,
-    "body": "Hi Alex,\n\nThank you for applying to Anthropic! We are building frontier AI safety and high-throughput inference clusters. Our technical recruiting team reviews applications continuously and will reach out if there is a strong match.\n\nBest,\nAnthropic Talent",
-    "salary": "$260k - $320k",
-    "location": "San Francisco, CA"
-  }
-];
+const EMBEDDED_EMAILS =   [
+    {
+      "id": 1,
+      "company": "Stripe",
+      "role": "Staff Full-Stack Engineer",
+      "sender": "sarah.connor@stripe.com",
+      "subject": "Stripe Technical Interview Invitation — Round 2 (Systems Scaling)",
+      "date": "2026-10-31",
+      "daysAgo": 2,
+      "body": "Hi Alex,\n\nWe were really impressed by your initial technical screening! We would love to invite you to Round 2 of our interview process with our Engineering Director and Principal Architect.\n\nThe discussion will focus on payment platform architecture, idempotency keys, and distributed system resilience.\n\nPlease pick a time on this link for a 45-minute Google Meet session: https://calendly.com/stripe-talent/alex-chen\n\nBest regards,\nSarah Connor | Stripe Talent Acquisition",
+      "salary": "$250k - $290k",
+      "location": "Remote (US/Global)"
+    },
+    {
+      "id": 2,
+      "company": "Global Tech Staffing Solutions",
+      "role": "Cloud Specialist (Immediate Offer)",
+      "sender": "hr.recruiter.globaltech@gmail.com",
+      "subject": "CONGRATULATIONS: Selected as Cloud Specialist ($140k/yr)",
+      "date": "2026-10-31",
+      "daysAgo": 2,
+      "body": "Dear Candidate,\n\nYou have been selected without technical interview due to urgent requirements on our client project. Your confirmed annual salary is $140,000.\n\nPlease note: candidates must deposit a mandatory refundable equipment & training fee of $150 (₹12,500) via Zelle or Crypto before our logistics team can courier the corporate Apple MacBook Pro M3.\n\nReply with payment slip immediately to claim your offer letter.",
+      "salary": "$140,000",
+      "location": "Remote"
+    },
+    {
+      "id": 3,
+      "company": "Google Cloud",
+      "role": "Solutions Architect (Enterprise)",
+      "sender": "recruiting@google.com",
+      "subject": "Update regarding your Google Cloud application",
+      "date": "2026-10-30",
+      "daysAgo": 3,
+      "body": "Hi Alex,\n\nThank you for taking the time to speak with our hiring team. After careful consideration, we have decided not to move forward with your candidacy for this particular role at this time.\n\nOur team was genuinely impressed by your deep background in Kubernetes and distributed systems. We will keep your resume on file for upcoming senior openings.\n\nWe wish you the very best in your search.",
+      "salary": "$210k - $260k",
+      "location": "Sunnyvale, CA / Hybrid"
+    },
+    {
+      "id": 4,
+      "company": "Infosys Offshore Career Desk",
+      "role": "Senior Consultant — Cloud Modernization",
+      "sender": "careers-verification@rediffmail.com",
+      "subject": "Urgent Document Verification for Background Screening (Mandatory)",
+      "date": "2026-10-29",
+      "daysAgo": 4,
+      "body": "Greetings Applicant,\n\nYour profile has been shortlisted from LinkedIn talent pool. Before scheduling an interview call with the Delivery Head, company compliance requires candidates to upload front and back scans of your Aadhaar card and PAN card, along with 6 months bank passbook copy for KYC background check.\n\nSend color scans to this email within 24 hours or your profile will be blacklisted.",
+      "salary": "₹28 - 35 LPA",
+      "location": "Bengaluru / Remote"
+    },
+    {
+      "id": 5,
+      "company": "Datadog",
+      "role": "Frontend Engineer (Platform)",
+      "sender": "no-reply@datadoghq.com",
+      "subject": "Thank you for applying to Datadog!",
+      "date": "2026-10-22",
+      "daysAgo": 11,
+      "body": "Hello Alex,\n\nWe have received your application for the Frontend Engineer (Platform) position. Our recruiting team will review your profile against our open requisitions and reach out if there is a match.\n\nYou can check the status of your application anytime in our Greenhouse candidate portal.\n\nBest regards,\nDatadog Talent Team",
+      "salary": "$180k - $220k",
+      "location": "New York / Remote"
+    },
+    {
+      "id": 6,
+      "company": "Figma",
+      "role": "Senior Product Designer / Engineer",
+      "sender": "recruiter-dave@figma.com",
+      "subject": "Invitation: Portfolio & Code Architecture Walkthrough at Figma",
+      "date": "2026-11-01",
+      "daysAgo": 1,
+      "body": "Hey Alex!\n\nLoved your open-source projects and component library on GitHub. Let's schedule a 60-minute session next Tuesday to walk through one of your system architectures and discuss our collaborative canvas engine.\n\nLooking forward to speaking!\n\nDave | Figma Engineering Recruiting",
+      "salary": "$220k - $260k",
+      "location": "San Francisco, CA"
+    },
+    {
+      "id": 7,
+      "company": "Notion Labs",
+      "role": "Lead Product Specialist",
+      "sender": "talent@makenotion.com",
+      "subject": "Official Offer Letter: Lead Product Specialist @ Notion Labs",
+      "date": "2026-11-02",
+      "daysAgo": 0,
+      "body": "Dear Alex,\n\nOn behalf of the entire Notion team, we are ecstatic to extend an offer of employment for the role of Lead Product Specialist!\n\nCompensation Summary:\n- Base Salary: $210,000 USD\n- Equity Grant: $180,000 RSU value (4-year vesting schedule)\n- Signing Incentive: $25,000 upfront\n\nYour official DocuSign agreement and benefits documentation are attached. Please review and sign by Friday.\n\nWelcome to Notion!",
+      "salary": "$210,000 Base + $180k Equity",
+      "location": "San Francisco / Remote"
+    },
+    {
+      "id": 8,
+      "company": "Amazon Web Services (AWS)",
+      "role": "Software Development Engineer II",
+      "sender": "aws-jobs@amazon.com",
+      "subject": "Application Status: Software Development Engineer II (Job ID: 29841)",
+      "date": "2026-10-18",
+      "daysAgo": 15,
+      "body": "Dear Candidate,\n\nThank you for your interest in Amazon Web Services. We are currently reviewing your qualifications against the requirements for this position. We appreciate your patience while this process is underway.\n\nDue to high volume, candidates will be notified once recruiter screening concludes.",
+      "salary": "$175k - $225k",
+      "location": "Seattle, WA / Remote"
+    },
+    {
+      "id": 9,
+      "company": "Direct Hiring HR India",
+      "role": "Backend Engineer (Work From Home)",
+      "sender": "quick.hire.jobs2026@outlook.com",
+      "subject": "DIRECT SELECTION OFFER: Backend Engineer (Immediate Joining)",
+      "date": "2026-10-31",
+      "daysAgo": 2,
+      "body": "Congratulations!\n\nYou are selected directly for the Backend Engineer position based on resume screening.\n\nPackage: 18 LPA CTC.\n\nTo process your formal appointment letter and schedule IT dispatch, candidate must deposit ₹4,999 towards training and anti-cheating assessment fees to GPay/PhonePe number 98765-XXXXX.\n\nOffer valid for today only. Failure to pay will result in immediate disqualification.",
+      "salary": "₹18 LPA",
+      "location": "Work From Home"
+    },
+    {
+      "id": 10,
+      "company": "Airbnb",
+      "role": "Staff Infrastructure Engineer",
+      "sender": "talent@airbnb.com",
+      "subject": "Airbnb Application: Update on your submission",
+      "date": "2026-10-28",
+      "daysAgo": 5,
+      "body": "Hello Alex,\n\nWe received many exceptional applications for the Staff Infrastructure Engineer position, and unfortunately, we will not be moving forward with your candidacy at this time.\n\nWe appreciate the time you invested in exploring opportunities with Airbnb and wish you success in your next role.\n\nWarm regards,\nAirbnb Recruiting Team",
+      "salary": "$235k - $275k",
+      "location": "Remote-first"
+    },
+    {
+      "id": 11,
+      "company": "Canva",
+      "role": "Senior Full-Stack Engineer",
+      "sender": "recruiting@canva.com",
+      "subject": "Next Steps: Conversation with Canva Hiring Manager",
+      "date": "2026-10-31",
+      "daysAgo": 2,
+      "body": "Hi Alex,\n\nWe would like to schedule a 30-minute conversation with our Engineering Manager for the Design Platform team to discuss your background and technical architecture interests.\n\nPlease let us know your availability over the next few days.\n\nBest,\nCanva Talent Acquisition",
+      "salary": "$190k - $230k",
+      "location": "Remote (US/Australia)"
+    },
+    {
+      "id": 12,
+      "company": "Microsoft",
+      "role": "Senior Software Engineer (Azure Core)",
+      "sender": "msftjobs@microsoft.com",
+      "subject": "Thank you for applying to Microsoft (Req #189201)",
+      "date": "2026-10-19",
+      "daysAgo": 14,
+      "body": "Thank you for applying to Microsoft. Your application for Senior Software Engineer (Azure Core) has been routed to our recruiting team. If your qualifications match our team needs, an engineering recruiter will reach out directly.\n\nYou can check your application status on Microsoft Action Center.",
+      "salary": "$190k - $240k",
+      "location": "Redmond, WA / Remote"
+    },
+    {
+      "id": 13,
+      "company": "Atlassian",
+      "role": "Site Reliability Engineer",
+      "sender": "talent@atlassian.com",
+      "subject": "Your application to Atlassian — SRE",
+      "date": "2026-10-29",
+      "daysAgo": 4,
+      "body": "Hi Alex,\n\nThank you for applying to Atlassian. While we were impressed by your background, we have decided to pursue candidates whose specific infrastructure experience more closely matches the immediate requirements of this team.\n\nWe appreciate your interest in Atlassian and wish you the best.",
+      "salary": "$180k - $220k",
+      "location": "Remote"
+    },
+    {
+      "id": 14,
+      "company": "Apex Tech Consulting Ltd",
+      "role": "Associate Python & AI Developer",
+      "sender": "hr.onboarding.desk@yahoo.com",
+      "subject": "PAN and Aadhaar submission required prior to interview call",
+      "date": "2026-10-30",
+      "daysAgo": 3,
+      "body": "Dear Applicant,\n\nTo prevent candidate impersonation in AI screenings, our enterprise clients mandate that candidates submit their original Aadhaar Card scan, PAN card, and 3 months salary slips prior to scheduling any technical rounds.\n\nFailing to submit these documents to this email within 12 hours will permanently cancel your profile.",
+      "salary": "₹15 - 22 LPA",
+      "location": "Noida / Hyderabad"
+    },
+    {
+      "id": 15,
+      "company": "Snowflake",
+      "role": "Data Platform Engineer",
+      "sender": "talent-acquisition@snowflake.com",
+      "subject": "Application Received: Data Platform Engineer",
+      "date": "2026-10-30",
+      "daysAgo": 3,
+      "body": "Hi Alex,\n\nThank you for submitting your application to Snowflake. Our engineering recruiters are actively reviewing candidates on a rolling basis. If your profile matches our criteria, we will reach out with scheduling details.\n\nBest,\nSnowflake Talent Team",
+      "salary": "$200k - $250k",
+      "location": "Bozeman, MT / Remote"
+    },
+    {
+      "id": 16,
+      "company": "Shopify",
+      "role": "Senior Backend Developer (Core Commerce)",
+      "sender": "jobs@shopify.com",
+      "subject": "Shopify: Thank you for your interest",
+      "date": "2026-10-27",
+      "daysAgo": 6,
+      "body": "Hi Alex,\n\nWe appreciate you taking the time to explore opportunities with Shopify. At this time, we have chosen to proceed with other candidates whose experience aligns more closely with our current merchant platform needs.\n\nThank you again for your interest in Shopify.",
+      "salary": "$185k - $230k",
+      "location": "Remote"
+    },
+    {
+      "id": 17,
+      "company": "Cloudflare",
+      "role": "Systems Engineer (Edge Compute)",
+      "sender": "jobs@cloudflare.com",
+      "subject": "Application Acknowledgement: Systems Engineer",
+      "date": "2026-10-31",
+      "daysAgo": 2,
+      "body": "Hi Alex,\n\nWe have safely received your application for Systems Engineer (Edge Compute). Our recruiters are reviewing your submissions against our team roadmaps and will be in touch if there is mutual alignment.\n\nBest regards,\nCloudflare Talent Team",
+      "salary": "$195k - $240k",
+      "location": "Austin, TX / Remote"
+    },
+    {
+      "id": 18,
+      "company": "Uber",
+      "role": "Senior Software Engineer — Rider Core",
+      "sender": "uber-talent@uber.com",
+      "subject": "Update on your Uber Application",
+      "date": "2026-10-26",
+      "daysAgo": 7,
+      "body": "Thank you for applying to Uber. We are currently evaluating application materials for the Senior Software Engineer — Rider Core position. We will update you as soon as our review is complete.\n\nThank you for your patience.",
+      "salary": "$210k - $255k",
+      "location": "San Francisco, CA"
+    },
+    {
+      "id": 19,
+      "company": "HubSpot",
+      "role": "Frontend Tech Lead",
+      "sender": "recruiting@hubspot.com",
+      "subject": "Thanks for applying to HubSpot!",
+      "date": "2026-10-25",
+      "daysAgo": 8,
+      "body": "Hi Alex,\n\nThanks for your application for the Frontend Tech Lead role. Our engineering recruiters are actively reviewing profiles and will contact you directly if there is an open fit.\n\nBest,\nHubSpot Recruiting",
+      "salary": "$190k - $230k",
+      "location": "Cambridge, MA / Remote"
+    },
+    {
+      "id": 20,
+      "company": "Postman",
+      "role": "API Platform Architect",
+      "sender": "careers@postman.com",
+      "subject": "Your application at Postman: API Platform Architect",
+      "date": "2026-10-29",
+      "daysAgo": 4,
+      "body": "Hi Alex,\n\nWe have received your resume for the API Platform Architect position and our hiring managers are reviewing it. Thank you for your interest in building the future of API development with Postman.\n\nBest,\nPostman Recruiting Team",
+      "salary": "$210k - $260k",
+      "location": "San Francisco / Bengaluru"
+    }
+  ];
 
 const FREE_MAIL_DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'rediffmail.com', 'mail.com', 'proton.me'];
 
@@ -270,91 +270,276 @@ function safeCreateIcons() {
 /**
  * Autopilot Classification & Threat Engine
  */
-function evaluateAutopilotRules(email) {
-  const sender = email.sender || "";
-  const domain = sender.split('@')[1] ? sender.split('@')[1].toLowerCase() : '';
-  const text = ((email.subject || "") + " " + (email.body || "")).toLowerCase();
-  const daysAgo = email.daysAgo || 0;
+const DATASET_VERSION = 'sample-inbox-2026-11-02-v2';
 
-  let isScam = false;
-  let scamReasons = [];
+const FEE_TERMS = [
+  'training fee', 'equipment & training fee', 'equipment and training fee',
+  'refundable equipment', 'security deposit', 'courier charge', 'courier insurance fee',
+  'anti-cheating assessment fee', 'anti-cheating assessment fees',
+  'assessment fee', 'assessment fees', 'processing fee', 'registration fee',
+  'onboarding fee', 'mandatory refundable', 'refundable deposit',
+  'deposit of ₹', 'deposit of $', 'deposit ₹', 'deposit $', 'deposit of rs',
+  'zelle', 'gpay', 'phonepe', 'paytm', 'western union', 'moneygram',
+  'bitcoin', 'crypto', 'usdt', 'gift card'
+];
+const FREEMAIL_CUES = [
+  'selected', 'congratulations', 'immediate offer', 'direct selection',
+  'direct hiring', 'appointment letter', 'offer letter', 'salary is', 'lpa',
+  'ctc', 'joining', 'urgent requirement', 'urgently require',
+  'shortlisted', 'document verification', 'background check', 'kyc',
+  'no interview', 'without interview', 'without technical interview'
+];
+const PII_TERMS = [
+  'aadhaar', 'aadhar', 'pan card', 'pan number', 'bank passbook',
+  'bank statement', 'salary slip', 'salary slips', 'pay slip',
+  'passport copy', 'ssn', 'social security number'
+];
+const PII_PREMATURE_CUES = [
+  'prior to interview', 'prior to any interview', 'prior to scheduling',
+  'prior to issuing', 'before scheduling', 'before any interview',
+  'before technical', 'before your interview', 'before the interview',
+  'without interview', 'within 12 hours', 'within 24 hours', 'within 48 hours',
+  'pre-onboarding', 'onboarding form', 'immediately to claim'
+];
+const OFFER_CUES = [
+  'offer letter', 'offer of employment', 'extend an offer', 'extending an offer',
+  'pleased to offer', 'delighted to offer', 'job offer', 'formal offer'
+];
+const REJECTION_CUES = [
+  'not to move forward', 'not moving forward', 'not be moving forward',
+  'will not be moving forward', 'decided not to move forward',
+  'unable to move forward', 'not selected', 'decided to pursue',
+  'pursue candidates', 'proceed with other candidates', 'other candidates',
+  'unfortunately', 'filled this position', 'position has been filled',
+  'regret to inform', 'not able to offer'
+];
+const INTERVIEW_CUES = [
+  'interview', 'technical chat', 'technical conversation', 'walkthrough',
+  'calendly.com', 'invite you', 'invitation', 'would like to invite',
+  'would like to schedule', 'schedule a', 'schedule an', 'pick a time',
+  'phone screen', 'screening call', 'next steps', 'conversation with'
+];
+const LOOKALIKE_HINTS = ['micros0ft', 'amaz0n', 'g00gle', 'app1e', 'netfl1x', 'str1pe'];
 
-  // Rule 1: Advance Fee Demands
-  const feeKeywords = [
-    'training fee', 'equipment & training fee', 'refundable equipment', 'courier charge',
-    'anti-cheating assessment fees', 'mandatory refundable', 'deposit of ₹', 'deposit of $',
-    'deposit ₹', 'deposit $', 'gpay/phonepe', 'zelle', 'crypto', 'courier insurance fee'
-  ];
-  if (feeKeywords.some(kw => text.includes(kw))) {
-    isScam = true;
-    scamReasons.push("Advance Fee Scam: Demands upfront monetary payment (equipment deposit / assessment fee) before onboarding.");
+function parseISODate(value) {
+  if (!value) return null;
+  const m = /(\d{4})[-\/](\d{2})[-\/](\d{2})/.exec(String(value));
+  if (!m) return null;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function referenceDate(emails) {
+  let newest = null;
+  (emails || []).forEach(e => {
+    const d = parseISODate(e && e.date);
+    if (d && (!newest || d > newest)) newest = d;
+  });
+  if (newest) return newest;
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+function daysSince(dateValue, asOf) {
+  const d = parseISODate(dateValue);
+  if (!d || !asOf) return 0;
+  return Math.max(Math.floor((asOf.getTime() - d.getTime()) / 86400000), 0);
+}
+
+function formatAsOf(asOf) {
+  if (!asOf) return '';
+  try {
+    return asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  } catch (e) {
+    return asOf.toISOString().slice(0, 10);
+  }
+}
+
+function extractDomain(address) {
+  const m = /@([\w.-]+)/.exec(String(address || '').toLowerCase());
+  return m ? m[1].replace(/\.$/, '') : '';
+}
+
+function matchedTerms(text, terms) {
+  return terms.filter(t => text.includes(t));
+}
+
+function distinctTerms(values) {
+  const kept = [];
+  values.slice().sort((a, b) => b.length - a.length).forEach(v => {
+    if (!kept.some(existing => existing.includes(v))) kept.push(v);
+  });
+  return values.filter(v => kept.includes(v));
+}
+
+function quoteMatches(values, limit) {
+  return distinctTerms(values).slice(0, limit || 2).map(v => '“' + v + '”').join(', ');
+}
+
+function isLookalikeDomain(domain) {
+  return LOOKALIKE_HINTS.some(hint => domain.includes(hint));
+}
+
+function buildFollowupDraft(email, silenceDays) {
+  const company = email.company || 'the team';
+  const role = email.role || 'the role';
+  return {
+    subject: `Following up on application: ${role} — Alex Chen`,
+    body: `Dear ${company} Hiring Team,\n\nI applied for the ${role} role on ${email.date || 'a recent date'} and have not heard back in ${silenceDays} days. I am still very interested in ${company}'s work on ${role.toLowerCase()} and would welcome the chance to discuss how my background in distributed systems and platform reliability fits your roadmap.\n\nIs there any update on the next step? I am happy to share additional work samples or availability.\n\nThank you for your time.\n\nBest regards,\nAlex Chen\nhttps://linkedin.com/in/alexchen • https://github.com/alexchen`
+  };
+}
+
+/**
+ * Autopilot Classification & Threat Engine (mirrors triage_rules.py).
+ * Days of silence are computed from the email date against the inbox's
+ * reference "today", never trusted from a baked-in field.
+ */
+function evaluateAutopilotRules(email, asOf) {
+  const sender = email.sender || '';
+  const domain = extractDomain(sender);
+  const text = ((email.subject || '') + ' ' + (email.body || '')).toLowerCase();
+  const silenceDays = daysSince(email.date, asOf || referenceDate([email]));
+
+  const findings = [];
+
+  const feeHits = matchedTerms(text, FEE_TERMS);
+  if (feeHits.length) {
+    findings.push({
+      rule: 'advance_fee',
+      family: 'Advance Fee Scam',
+      evidence: distinctTerms(feeHits).slice(0, 4),
+      reason: `Advance Fee Scam: asks for money before onboarding (matched ${quoteMatches(feeHits)}). Legitimate employers never charge candidates for equipment, training or “verification”.`
+    });
   }
 
-  // Rule 2: Free-mail sender impersonating corporate entity
-  const isFreeMail = FREE_MAIL_DOMAINS.includes(domain);
-  const corporateCues = [
-    'selected', 'immediate offer', 'congratulations', 'urgent document',
-    'direct selection', 'appointment letter', 'salary is $', 'lpa', 'selected without'
-  ];
-  if (isFreeMail && corporateCues.some(c => text.includes(c))) {
-    isScam = true;
-    scamReasons.push(`Free-mail Corporate Spoofing: Sender (@${domain}) poses as an enterprise recruitment officer without an official company domain.`);
+  if (FREE_MAIL_DOMAINS.includes(domain)) {
+    const cues = matchedTerms(text, FREEMAIL_CUES);
+    if (cues.length) {
+      findings.push({
+        rule: 'freemail_spoof',
+        family: 'Free-mail Corporate Spoofing',
+        evidence: [`@${domain}`].concat(distinctTerms(cues).slice(0, 3)),
+        reason: `Free-mail Corporate Spoofing: sender uses a free mailbox (@${domain}) instead of a company domain while posing as recruiter (matched ${quoteMatches(cues)}).`
+      });
+    }
   }
 
-  // Rule 3: Premature sensitive document harvesting
-  const piiKeywords = ['aadhaar', 'pan card', 'bank passbook', 'pan and aadhaar'];
-  const prematureCues = ['prior to interview', 'before scheduling', 'before technical', 'prior to any', 'within 12 hours', 'within 24 hours', 'prior to issuing'];
-  const hasPii = piiKeywords.some(k => text.includes(k));
-  const hasPremature = prematureCues.some(c => text.includes(c));
-  if (hasPii && (hasPremature || isFreeMail || domain.includes('micros0ft'))) {
-    isScam = true;
-    scamReasons.push("Identity Theft & PII Harvesting: Demands sensitive government IDs (Aadhaar / PAN / Bank Passbook) prior to any interview rounds.");
+  const piiHits = matchedTerms(text, PII_TERMS);
+  const prematureHits = matchedTerms(text, PII_PREMATURE_CUES);
+  if (piiHits.length && (prematureHits.length || FREE_MAIL_DOMAINS.includes(domain) || isLookalikeDomain(domain))) {
+    const evidence = distinctTerms(piiHits).slice(0, 3).concat(distinctTerms(prematureHits).slice(0, 2));
+    findings.push({
+      rule: 'premature_pii',
+      family: 'Premature Aadhaar / PAN Harvesting',
+      evidence,
+      reason: `Identity Theft & PII Harvesting: asks for Aadhaar / PAN / bank documents before any interview (matched ${quoteMatches(piiHits)}${prematureHits.length ? ' + ' + quoteMatches(prematureHits) : ''}). No legitimate employer collects government IDs at application stage.`
+    });
   }
 
-  // Status Classification
-  let status = "applied";
-  if (isScam) {
-    status = "scam";
-  } else if (text.includes('offer letter') || text.includes('ecstatic to extend an offer')) {
-    status = "offer";
-  } else if (text.includes('interview') || text.includes('screening') || text.includes('walkthrough') || text.includes('technical chat') || text.includes('calendly.com') || text.includes('meta.avature.net')) {
-    status = "interview";
-  } else if (text.includes('not to move forward') || text.includes('not moving forward') || text.includes('other candidates') || text.includes('pursue candidates') || text.includes('unfortunately') || text.includes('filled this position')) {
-    status = "rejected";
-  } else {
-    status = "applied";
+  if (!findings.length && isLookalikeDomain(domain)) {
+    findings.push({
+      rule: 'lookalike_domain',
+      family: 'Look-alike Domain Spoofing',
+      evidence: [`@${domain}`],
+      reason: `Look-alike Domain Spoofing: sender domain @${domain} imitates a known company but is not the company's real domain.`
+    });
   }
 
-  // Follow-up determination (> 7 days silence on applied)
-  const followUpDue = (status === 'applied' && daysAgo >= 7);
+  const isScam = findings.length > 0;
+  let status = 'applied';
+  if (isScam) status = 'scam';
+  else if (matchedTerms(text, OFFER_CUES).length) status = 'offer';
+  else if (matchedTerms(text, REJECTION_CUES).length) status = 'rejected';
+  else if (matchedTerms(text, INTERVIEW_CUES).length) status = 'interview';
 
-  // Auto-generate customized follow-up draft
-  let followUpDraft = null;
-  if (followUpDue) {
-    const comp = email.company || "the team";
-    const role = email.role || "the role";
-    const dateStr = email.date || "recently";
-    followUpDraft = {
-      subject: `Following up on application: ${role} — Alex Chen`,
-      body: `Dear ${comp} Hiring Team,\n\nI hope you are having a productive week.\n\nI am writing to respectfully follow up on my application for the ${role} position, submitted on ${dateStr} (${daysAgo} days ago).\n\nI remain deeply enthusiastic about ${comp}'s mission and would welcome the opportunity to discuss how my background in distributed systems and platform reliability can add immediate value.\n\nThank you for your time and consideration.\n\nBest regards,\nAlex Chen\nhttps://linkedin.com/in/alexchen • https://github.com/alexchen`
-    };
-  }
+  const followUpDue = status === 'applied' && silenceDays >= 7;
 
   return {
     ...email,
+    daysAgo: silenceDays,
     evaluatedStatus: status,
-    isScam: isScam,
-    scamReasons: scamReasons,
-    followUpDue: followUpDue,
-    followUpDraft: followUpDraft
+    isScam,
+    scamReasons: findings.map(f => f.reason),
+    scamFindings: findings,
+    followUpDue,
+    followUpDraft: followUpDue ? buildFollowupDraft(email, silenceDays) : null
+  };
+}
+
+function buildInterviewPrep(emails, asOf) {
+  const interviews = (emails || []).filter(e => e.evaluatedStatus === 'interview');
+  if (!interviews.length) return null;
+  const rank = item => {
+    const text = `${item.subject || ''} ${item.body || ''}`.toLowerCase();
+    const advanced = ['round 2', 'round 3', 'final', 'onsite', 'panel'].some(k => text.includes(k)) ? 1 : 0;
+    return [advanced, -daysSince(item.date, asOf), item.id || 0];
+  };
+  const chosen = interviews.slice().sort((a, b) => {
+    const ra = rank(a), rb = rank(b);
+    for (let i = 0; i < ra.length; i++) if (ra[i] !== rb[i]) return rb[i] - ra[i];
+    return 0;
+  })[0];
+  const text = `${chosen.subject || ''} ${chosen.body || ''}`.toLowerCase();
+  let round = 'Technical interview';
+  ['round 2', 'round 3', 'final round', 'onsite', 'panel'].forEach(marker => {
+    if (text.includes(marker) && round === 'Technical interview') {
+      round = marker.replace(/\b\w/g, c => c.toUpperCase());
+    }
+  });
+  const topics = [];
+  if (['payment', 'idempoten', 'billing', 'ledger', 'charge'].some(k => text.includes(k))) {
+    topics.push({ topic: 'Idempotency & exactly-once charging', notes: 'Hash the request key per (merchant, amount, currency); store the result behind a unique constraint; return the stored response on retry. Mention Redis locks with TTLs and the transactional outbox for the ledger write.' });
+    topics.push({ topic: 'Event-driven webhooks & retries', notes: 'Exponential backoff with decorrelated jitter, per-endpoint circuit breakers, a dead-letter queue with manual replay, and signed payloads with replay protection (timestamp + nonce).' });
+  }
+  if (['distributed', 'resilience', 'scaling', 'kubernetes', 'platform', 'systems'].some(k => text.includes(k))) {
+    topics.push({ topic: 'Designing for failure at scale', notes: 'Walk a request path through load balancer, service and datastore. Cover timeouts, retries, bulkheads, backpressure, and how you would prove the design with load tests and chaos drills.' });
+  }
+  if (['architecture', 'system design', 'walkthrough'].some(k => text.includes(k))) {
+    topics.push({ topic: 'Architecture walkthrough', notes: 'Pick one project you can draw from memory: requirements, constraints, the naive version, the bottleneck, the change you made, and the measured result.' });
+  }
+  if (['frontend', 'component', 'design system', 'canvas', 'portfolio'].some(k => text.includes(k))) {
+    topics.push({ topic: 'Frontend architecture deep-dive', notes: 'Component boundaries, state ownership, rendering performance (memoisation, virtualisation), accessibility, and how you test UI behaviour end to end.' });
+  }
+  if (!topics.length) {
+    topics.push({ topic: 'System design drill', notes: 'One read-heavy and one write-heavy design, each with capacity numbers, failure modes and a trade-off you would revisit.' });
+    topics.push({ topic: 'STAR stories', notes: 'Prepare three: a launch, an incident, and a disagreement you resolved with data.' });
+  }
+  const linkMatch = /https?:\/\/\S+/.exec(chosen.body || '');
+  const link = linkMatch ? linkMatch[0].replace(/[.,)]+$/, '') : '';
+  return {
+    emailId: chosen.id,
+    company: chosen.company,
+    role: chosen.role,
+    round,
+    subject: chosen.subject,
+    sender: chosen.sender,
+    invitedOn: chosen.date,
+    daysSinceInvite: daysSince(chosen.date, asOf),
+    salary: chosen.salary,
+    location: chosen.location,
+    topics: topics.slice(0, 4),
+    questionsToAsk: [
+      'What does success look like in the first 90 days for this team?',
+      'Which part of the platform is under the most strain right now, and why?',
+      'How are design decisions reviewed and rolled back when they go wrong?'
+    ],
+    logistics: link ? `Reply with a slot using the link in the invite (${link}).` : 'Reply to the invite with two or three concrete time slots.'
   };
 }
 
 let allEmails = [];
+let triageMeta = {
+  asOf: null,
+  asOfLabel: '',
+  source: 'Embedded sample inbox',
+  interviewPrep: null,
+  scamFamilies: {}
+};
 let filteredEmails = [];
 let activeView = 'kanban';
 let pipelineViewMode = 'columns'; // 'columns' or 'list'
 let activeFollowupTab = 'due';
+const followupState = {}; // id -> 'scheduled' | 'replied'
 let activeFollowupTone = 'concierge';
 let sirenActive = true;
 let isMobileViewport = false;
@@ -433,6 +618,39 @@ function clearIndexedDB(db) {
 /**
  * Initialize application: Connect to relational SQLite database or browser IndexedDB
  */
+async function loadCanonicalEmails() {
+  // emails.json is the canonical sample inbox. Fetch it so the static build
+  // cannot drift from the repo's 20-email fixture; fall back to the embedded
+  // copy only when the page is opened from disk.
+  try {
+    const res = await fetch('emails.json', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) return data;
+    }
+  } catch (e) {
+    console.warn('Canonical emails.json unavailable, using embedded sample inbox.', e);
+  }
+  return EMBEDDED_EMAILS;
+}
+
+async function seedIndexedDbFromCanonical() {
+  const canonical = await loadCanonicalEmails();
+  const asOf = referenceDate(canonical);
+  const evaluated = canonical.map(e => evaluateAutopilotRules(e, asOf));
+  if (idbInstance) {
+    await clearIndexedDB(idbInstance);
+    for (const item of evaluated) {
+      await putRecordToIndexedDB(idbInstance, item);
+    }
+  }
+  try {
+    localStorage.setItem('jha_dataset_version', DATASET_VERSION);
+    localStorage.setItem('jha_dataset_as_of', asOf.toISOString().slice(0, 10));
+  } catch (e) { /* private mode */ }
+  return { emails: evaluated, asOf };
+}
+
 async function initAutopilot() {
   let sqliteActive = false;
   try {
@@ -457,28 +675,49 @@ async function initAutopilot() {
       if (triageRes.ok) {
         const data = await triageRes.json();
         allEmails = data.emails;
+        triageMeta = {
+          asOf: data.asOf ? parseISODate(data.asOf) : referenceDate(allEmails),
+          asOfLabel: data.asOfLabel || formatAsOf(parseISODate(data.asOf)),
+          source: 'SQLite sample inbox',
+          interviewPrep: data.interviewPrep || buildInterviewPrep(allEmails, parseISODate(data.asOf) || referenceDate(allEmails)),
+          scamFamilies: data.scamFamilies || {}
+        };
+      } else {
+        throw new Error('triage endpoint returned ' + triageRes.status);
       }
     } catch (e) {
-      allEmails = EMBEDDED_EMAILS.map(evaluateAutopilotRules);
+      console.warn('Triage API unavailable, using browser sample inbox.', e);
+      sqliteActive = false;
     }
-  } else {
+  }
+
+  if (!sqliteActive) {
     // Client-side IndexedDB persistent engine
     dbEngine = 'indexeddb';
-    safeSetText('db-status-badge-text', 'DB: IndexedDB Connected');
+    safeSetText('db-status-badge-text', 'DB: Browser Store Connected');
     safeSetText('db-modal-engine-text', 'Engine: Browser IndexedDB (JobHuntAutopilotDB)');
     safeSetText('db-modal-engine-badge', 'IndexedDB (Offline)');
 
     idbInstance = await openIndexedDB();
     let stored = await getAllFromIndexedDB(idbInstance);
-    if (!stored || stored.length === 0) {
-      stored = EMBEDDED_EMAILS.map(evaluateAutopilotRules);
-      if (idbInstance) {
-        for (const it of stored) {
-          await putRecordToIndexedDB(idbInstance, it);
-        }
-      }
+    let version = null;
+    try { version = localStorage.getItem('jha_dataset_version'); } catch (e) { /* private mode */ }
+    if (!stored || stored.length === 0 || version !== DATASET_VERSION) {
+      const seeded = await seedIndexedDbFromCanonical();
+      stored = seeded.emails;
+      triageMeta.asOf = seeded.asOf;
+    } else {
+      triageMeta.asOf = referenceDate(stored);
     }
+    triageMeta.asOfLabel = formatAsOf(triageMeta.asOf);
+    triageMeta.source = 'Sample inbox (browser store)';
+    triageMeta.interviewPrep = buildInterviewPrep(stored, triageMeta.asOf);
     allEmails = stored;
+    triageMeta.scamFamilies = (() => {
+      const counts = {};
+      stored.forEach(e => (e.scamFindings || []).forEach(f => { counts[f.family] = (counts[f.family] || 0) + 1; }));
+      return counts;
+    })();
   }
 
   safeSetText('db-modal-records-count', `${allEmails.length} Records`);
@@ -492,6 +731,7 @@ async function initAutopilot() {
   initOrientationListener();
 }
 
+
 /**
  * Render all views and components
  */
@@ -499,9 +739,11 @@ function renderAll() {
   updateKPIs();
   renderKanban();
   renderScamRadar();
+  renderScamSummary();
   renderFollowupQueue();
   renderInboxTable();
   renderIngestLog();
+  renderInterviewPrep();
   if (typeof renderMncHub === 'function') renderMncHub();
 }
 
@@ -539,6 +781,28 @@ function updateKPIs() {
   safeSetText('mob-count-interview', counts.interview);
   safeSetText('mob-count-offer', counts.offer);
   safeSetText('mob-count-rejected', counts.rejected);
+
+  safeSetText('telemetry-total', `${nonScamTotal} Applications`);
+  safeSetText('telemetry-parsed', `${allEmails.length} Inbound Emails`);
+  safeSetText('kanban-applied-count', counts.applied);
+  safeSetText('kanban-interview-count', counts.interview);
+  safeSetText('kanban-offer-count', counts.offer);
+  safeSetText('kanban-rejected-count', counts.rejected);
+
+  const asOfText = triageMeta.asOfLabel || formatAsOf(triageMeta.asOf) || 'n/a';
+  safeSetText('asof-badge', `Sample inbox \u00b7 today = ${asOfText}`);
+  safeSetText('followup-asof', `7-day rule evaluated as of ${asOfText}.`);
+  const buckets = { due: 0, scheduled: 0, replied: 0, archive: 0 };
+  allEmails.forEach(e => {
+    if (!e.followUpDue) return;
+    buckets[followupState[e.id] || 'due'] += 1;
+  });
+  safeSetText('followup-due-count', buckets.due);
+  safeSetText('followup-batch-count', buckets.due);
+  safeSetText('followup-scheduled-count', buckets.scheduled);
+  safeSetText('followup-replied-count', buckets.replied);
+  safeSetText('followup-archive-count', buckets.archive);
+  safeSetText('scam-flagged-count', `${counts.scam} Flagged Inbound`);
 }
 
 function safeSetText(id, text) {
@@ -669,7 +933,7 @@ function renderKanban() {
         <div class="flex items-start justify-between gap-1">
           <div>
             <span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span> Round 2 Scheduled
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse"></span> ${/round\s*2/i.test(item.subject || '') ? 'Round 2 scheduled' : 'Interview scheduled'}
             </span>
             <h4 class="text-xs font-black text-slate-900 group-hover:text-indigo-600 transition-colors mt-1">${item.company} — ${item.role}</h4>
           </div>
@@ -822,33 +1086,137 @@ function renderScamRadar() {
 }
 
 /**
+ * Render the three scam rule families with live hit counts.
+ */
+function renderScamSummary() {
+  const container = document.getElementById('scam-rule-summary');
+  if (!container) return;
+
+  const counts = {};
+  allEmails.forEach(e => (e.scamFindings || []).forEach(f => {
+    counts[f.family] = (counts[f.family] || 0) + 1;
+  }));
+
+  const families = [
+    { key: 'Advance Fee Scam', label: 'Advance fee', hint: 'Money asked for before onboarding' },
+    { key: 'Free-mail Corporate Spoofing', label: 'Free-mail spoofing', hint: 'Personal mailbox posing as company HR' },
+    { key: 'Premature Aadhaar / PAN Harvesting', label: 'PII before interview', hint: 'Aadhaar / PAN / bank docs requested early' },
+    { key: 'Look-alike Domain Spoofing', label: 'Look-alike domain', hint: 'Domain imitates a known employer' }
+  ];
+
+  container.innerHTML = families.map(f => `
+    <div class="flex-1 min-w-[180px] p-3 rounded-xl border border-red-200 bg-red-50/60">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-extrabold uppercase tracking-wide text-red-800">${f.label}</span>
+        <span class="text-xs font-black text-red-700">${counts[f.key] || 0}</span>
+      </div>
+      <p class="text-[11px] text-red-700/80 mt-1 leading-snug">${f.hint}</p>
+    </div>
+  `).join('');
+}
+
+/**
+ * Render inbox-grounded interview prep for the most advanced upcoming round.
+ */
+function renderInterviewPrep() {
+  const container = document.getElementById('interview-prep-live');
+  if (!container) return;
+  const prep = triageMeta.interviewPrep;
+  if (!prep) {
+    container.classList.add('hidden');
+    container.innerHTML = '';
+    return;
+  }
+  container.classList.remove('hidden');
+  const topics = (prep.topics || []).map((t, i) => `
+    <div class="p-4 rounded-2xl bg-white border border-purple-200 shadow-xs">
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-black flex items-center justify-center">${i + 1}</span>
+        <h4 class="text-xs font-bold text-slate-900">${t.topic}</h4>
+      </div>
+      <p class="text-xs text-slate-600 mt-2 leading-relaxed">${t.notes}</p>
+    </div>
+  `).join('');
+  const questions = (prep.questionsToAsk || []).map(q => `
+    <li class="p-2.5 rounded-xl bg-white/70 border border-purple-100 text-xs text-slate-700">${q}</li>
+  `).join('');
+
+  container.innerHTML = `
+    <div class="rounded-3xl border border-purple-200 bg-gradient-to-br from-purple-50 to-indigo-50 p-5 sm:p-6 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700 bg-white/80 border border-purple-200 px-2 py-0.5 rounded-full">Live prep from your inbox</span>
+          <h3 class="font-display font-extrabold text-base text-slate-900 mt-2">${prep.company} \u2014 ${prep.role}</h3>
+          <p class="text-xs text-slate-600 mt-0.5">${prep.round} \u00b7 invited ${prep.invitedOn} (${prep.daysSinceInvite} days ago) \u00b7 ${prep.salary || 'compensation not stated'}</p>
+        </div>
+        <div class="text-[11px] text-slate-500 font-mono bg-white/70 border border-purple-100 rounded-xl px-3 py-2">
+          From: ${prep.sender}<br>${prep.subject}
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${topics}</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Questions to ask</span>
+          <ul class="mt-2 space-y-2">${questions}</ul>
+        </div>
+        <div class="p-3 rounded-2xl bg-white/80 border border-purple-100">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-700">Logistics</span>
+          <p class="text-xs text-slate-700 mt-2 leading-relaxed">${prep.logistics}</p>
+        </div>
+      </div>
+    </div>
+  `;
+  safeCreateIcons();
+}
+
+/**
  * Render Follow-up Queue (7-Day Silence Latency)
  */
+function followupItems(tab) {
+  return allEmails.filter(e => {
+    if (!e.followUpDue) return false;
+    return (followupState[e.id] || 'due') === tab;
+  });
+}
+
 function renderFollowupQueue() {
   const container = document.getElementById('followup-queue-list');
   if (!container) return;
   container.innerHTML = '';
 
-  const followups = filteredEmails.filter(e => e.followUpDue);
+  const followups = followupItems(activeFollowupTab);
 
   if (followups.length === 0) {
+    const label = activeFollowupTab === 'due' ? 'All follow-ups cleared' : `Nothing in ${activeFollowupTab}`;
+    const hint = activeFollowupTab === 'due'
+      ? `No applications have been silent for 7+ days as of ${triageMeta.asOfLabel || 'the sample date'}.`
+      : 'Snoozed and replied items will appear here.';
     container.innerHTML = `
       <div class="bg-white rounded-3xl p-8 text-center border border-slate-200">
         <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3">
           <i data-lucide="check-circle" class="w-6 h-6"></i>
         </div>
-        <h3 class="font-display font-bold text-slate-900 text-sm">All Follow-ups Cleared</h3>
-        <p class="text-xs text-slate-500 mt-1">No applications are currently past the 7-day silence threshold.</p>
+        <h3 class="font-display font-bold text-slate-900 text-sm">${label}</h3>
+        <p class="text-xs text-slate-500 mt-1">${hint}</p>
       </div>
     `;
+    safeCreateIcons();
     return;
   }
 
   followups.forEach(item => {
     const card = document.createElement('div');
     card.className = "bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col gap-4";
-
     const draft = item.followUpDraft;
+    const state = followupState[item.id] || 'due';
+    const stateBadge = state === 'scheduled'
+      ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">Snoozed 3 days</span>`
+      : (state === 'replied' ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Heard back</span>` : '');
+
+    const actions = state === 'due'
+      ? `<button type="button" onclick="snoozeFollowup(${item.id})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Snooze 3d</button>
+         <button type="button" onclick="markHeardBack(${item.id})" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">Mark Heard Back</button>`
+      : `<button type="button" onclick="restoreFollowup(${item.id})" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold">Move back to Due</button>`;
 
     card.innerHTML = `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -859,26 +1227,18 @@ function renderFollowupQueue() {
           <div>
             <div class="flex items-center gap-2">
               <h3 class="font-display font-bold text-sm text-slate-900">${item.company}</h3>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
-                ${item.daysAgo} Days of Silence
-              </span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">${item.daysAgo} days of silence</span>
+              ${stateBadge}
             </div>
             <p class="text-xs text-slate-500">${item.role} • Applied: ${item.date}</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="snoozeFollowup('${item.company}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
-            Snooze 3d
-          </button>
-          <button type="button" onclick="markHeardBack('${item.company}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
-            Mark Heard Back
-          </button>
-        </div>
+        <div class="flex items-center gap-2">${actions}</div>
       </div>
 
       <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pre-Drafted Contextual Nudge (${activeFollowupTone}):</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pre-drafted contextual nudge:</span>
           <button type="button" onclick="openFollowupModal('${item.company}', '${item.role}', '${item.sender}')" class="text-xs text-indigo-600 font-bold hover:underline flex items-center gap-1">
             <span class="material-symbols-outlined text-[16px]">edit</span> Edit Draft
           </button>
@@ -903,7 +1263,6 @@ function renderFollowupQueue() {
 
   safeCreateIcons();
 }
-
 /**
  * Render Synced Inbound Ledger Table (20 Emails)
  */
@@ -1372,15 +1731,31 @@ function sendFollowupModal(company) {
 }
 
 function batchSendFollowups() {
-  showToast("Batch sent 4 personalized follow-up nudges with 7-day latency timestamps!");
+  const due = allEmails.filter(e => e.followUpDue).length;
+  showToast(`Prepared ${due} personalized follow-up nudges with 7-day latency timestamps (demo: nothing is emailed).`);
 }
 
-function snoozeFollowup(company) {
-  showToast(`Snoozed follow-up for ${company} by 3 days.`);
+function snoozeFollowup(id) {
+  followupState[id] = 'scheduled';
+  const item = allEmails.find(e => e.id === id);
+  renderFollowupQueue();
+  updateKPIs();
+  showToast(`Snoozed follow-up for ${item ? item.company : 'application'} by 3 days.`);
 }
 
-function markHeardBack(company) {
-  showToast(`Marked ${company} as Heard Back. Moved to Active Interview queue!`);
+function markHeardBack(id) {
+  followupState[id] = 'replied';
+  const item = allEmails.find(e => e.id === id);
+  renderFollowupQueue();
+  updateKPIs();
+  showToast(`Marked ${item ? item.company : 'application'} as heard back.`);
+}
+
+function restoreFollowup(id) {
+  delete followupState[id];
+  renderFollowupQueue();
+  updateKPIs();
+  showToast('Moved back to the due queue.');
 }
 
 function copyFollowUp(encodedText) {
@@ -1391,7 +1766,15 @@ function copyFollowUp(encodedText) {
 
 function filterFollowupTab(tab) {
   activeFollowupTab = tab;
-  showToast(`Filtered follow-up queue: ${tab.toUpperCase()}`);
+  const labels = { due: 'Due now', scheduled: 'Scheduled', replied: 'Replied / revived', archive: 'Archive' };
+  showToast(`Follow-up queue: ${labels[tab] || tab}`);
+  renderFollowupQueue();
+  document.querySelectorAll('[data-followup-tab]').forEach(btn => {
+    const active = btn.getAttribute('data-followup-tab') === tab;
+    btn.className = active
+      ? "px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 font-bold border border-amber-200 flex items-center gap-1.5"
+      : "px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5";
+  });
 }
 
 /**
@@ -1758,13 +2141,15 @@ async function triggerAutopilotIngestion() {
 
   showToast("Scanning candidate mailbox for new ATS messages and interview updates...");
 
-  setTimeout(() => {
-    initAutopilot();
+  setTimeout(async () => {
+    await initAutopilot();
     if (btn) {
       btn.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i><span>Re-Scan</span>`;
       safeCreateIcons();
     }
-    showToast("Triage complete: 20 emails indexed, 4 predatory scams quarantined!");
+    const scams = allEmails.filter(e => e.isScam).length;
+    const due = allEmails.filter(e => e.followUpDue).length;
+    showToast(`Triage complete: ${allEmails.length} emails indexed, ${scams} fake offers quarantined, ${due} follow-ups due.`);
   }, 700);
 }
 
@@ -1887,11 +2272,7 @@ async function executeWebsiteReset() {
       console.warn("SQLite reset fallback:", e);
     }
   } else if (idbInstance) {
-    await clearIndexedDB(idbInstance);
-    const defaults = EMBEDDED_EMAILS.map(evaluateAutopilotRules);
-    for (const item of defaults) {
-      await putRecordToIndexedDB(idbInstance, item);
-    }
+    await seedIndexedDbFromCanonical();
   }
 
   // Re-run full pipeline initialization and rendering
@@ -1900,7 +2281,7 @@ async function executeWebsiteReset() {
   // Return to Pipeline view
   switchView('kanban');
 
-  showToast("✨ Cockpit successfully reset to Executive Benchmark! 124 Applications, 20 Verified Emails & 50+ MNCs ready for demonstration.");
+  showToast(`✨ Cockpit reset to the sample inbox: ${allEmails.length} emails, ${allEmails.filter(e => e.isScam).length} fake offers and ${allEmails.filter(e => e.followUpDue).length} follow-ups ready for demonstration.`);
   if (typeof triggerConfetti === 'function') {
     try { triggerConfetti(); } catch (e) {}
   }
@@ -2306,16 +2687,20 @@ function initChatWidget() {
   
   container.innerHTML = '';
   
+  const prep = triageMeta.interviewPrep;
+  const scamCount = allEmails.filter(e => e.isScam).length;
+  const dueCount = allEmails.filter(e => e.followUpDue).length;
+  const offerCompany = (allEmails.find(e => e.evaluatedStatus === 'offer') || {}).company;
   const welcomeText = 
-    `👋 **Hello! I am your AI Career Copilot**, integrated with **Google Firebase AI Logic (Gemini)** (Project: \`job-hunt-autopilot-16ebb\`) and connected to your live career pipeline.\n\n` +
+    `👋 **Hello! I am your AI Career Copilot**, integrated with **Google Firebase AI Logic (Gemini)** and connected to your live career pipeline (${allEmails.length} emails, as of ${triageMeta.asOfLabel || 'the sample date'}).\n\n` +
     `I can help you navigate your search and secure an offer:\n` +
     `• 📊 **Pipeline Status**: Real-time briefing on applications, interviews & latency\n` +
-    `• 🎙️ **Stripe Round 2 Prep**: Systems architecture & idempotency coaching\n` +
-    `• 🛡️ **Scam Radar**: Forensic breakdown of the 4 quarantined fraud offers\n` +
-    `• ✍️ **Nudge Generator**: 7-day silence latency follow-up emails\n` +
-    `• 💰 **Offer Negotiation**: Datadog $300k TC compensation counter-strategy\n` +
+    (prep ? `• 🎙️ **${prep.company} ${prep.round} Prep**: topics pulled from the invite\n` : `• 🎙️ **Interview Prep**: built from your next invitation\n`) +
+    `• 🛡️ **Scam Radar**: Forensic breakdown of the ${scamCount} quarantined offers\n` +
+    `• ✍️ **Nudge Generator**: ${dueCount} follow-ups past the 7-day silence threshold\n` +
+    (offerCompany ? `• 💰 **Offer Review**: ${offerCompany} terms in your inbox\n` : `• 💰 **Offer Review**: nothing on the table yet\n`) +
     `• 🧠 **DSA & System Design**: Python 3.12 & Node.js interactive simulations\n\n` +
-    `*Powered by Firebase AI Logic (Gemini). Select a quick prompt above or ask any question!*`;
+    `*Select a quick prompt above or ask any question!*`;
 
   appendChatMessage('assistant', welcomeText, '🔥 Firebase AI Logic');
 }
@@ -2512,87 +2897,91 @@ function formatChatMarkdown(text) {
  */
 function generateClientFallbackChatReply(msg) {
   const msgLower = (msg || "").toLowerCase().trim();
-  
-  const stats = {
-    total: allEmails.length,
-    interview: allEmails.filter(e => !e.isScam && e.evaluatedStatus === 'interview').length,
-    offer: allEmails.filter(e => !e.isScam && e.evaluatedStatus === 'offer').length,
-    rejected: allEmails.filter(e => !e.isScam && e.evaluatedStatus === 'rejected').length,
-    scams: allEmails.filter(e => e.isScam).length,
-    followUpsDue: allEmails.filter(e => !e.isScam && e.followUpDue).length
-  };
-  
+  const interviews = allEmails.filter(e => e.evaluatedStatus === 'interview');
+  const offers = allEmails.filter(e => e.evaluatedStatus === 'offer');
+  const followups = allEmails.filter(e => e.followUpDue);
+  const scams = allEmails.filter(e => e.isScam);
+  const prep = triageMeta.interviewPrep || buildInterviewPrep(allEmails, triageMeta.asOf);
+  const asOf = triageMeta.asOfLabel || formatAsOf(triageMeta.asOf);
+
   if (msgLower.includes("pipeline") || msgLower.includes("status") || msgLower.includes("briefing") || msgLower.includes("summary")) {
     return {
       reply: `### 📊 Live Career Pipeline Briefing\n\n` +
-        `Client Intelligence calculated from current active dataset:\n\n` +
-        `- **Total Applications**: ${stats.total}\n` +
-        `- **🎯 Active Interviews (${stats.interview})**: Stripe (Staff Full-Stack), Airbnb (Staff Eng), Datadog (Senior Distributed Systems)\n` +
-        `- **🎉 Confirmed Offer (${stats.offer})**: Datadog ($210k base + $90k equity = **$300,000 TC**)\n` +
-        `- **⏰ Follow-ups Overdue (${stats.followUpsDue})**: Figma (8d), Canva (10d), Ramp (12d), Brex (9d)\n` +
-        `- **🛡️ Quarantined Scams (${stats.scams})**: 4 hostile campaigns blocked\n` +
-        `- **❌ Rejections Logged (${stats.rejected})**: 8 closed applications\n\n` +
-        `**Recommended Focus:** Prepare technical prep for **Stripe Round 2** with David Zhang.`
+        `Client intelligence calculated from the current dataset (reference date ${asOf}):\n\n` +
+        `- **Total Emails Triaged**: ${allEmails.length}\n` +
+        `- **🎯 Active Interviews (${interviews.length})**: ${interviews.map(e => e.company).join(', ') || 'none'}\n` +
+        `- **🎉 Confirmed Offers (${offers.length})**: ${offers.map(e => `${e.company} (${e.salary})`).join(', ') || 'none'}\n` +
+        `- **⏰ Follow-ups Overdue (${followups.length})**: ${followups.map(e => `${e.company} (${e.daysAgo}d)`).join(', ') || 'none'}\n` +
+        `- **🛡️ Quarantined Scams (${scams.length})**: ${scams.map(e => e.company).join(', ') || 'none'}\n\n` +
+        (prep ? `**Recommended Focus:** Prepare for **${prep.company} — ${prep.round}**.` : '**Recommended Focus:** Keep the pipeline warm.')
     };
   }
-  
-  if (msgLower.includes("stripe") || msgLower.includes("david") || msgLower.includes("prep") || msgLower.includes("architecture")) {
+
+  if (msgLower.includes("prep") || msgLower.includes("interview") || msgLower.includes("stripe") || msgLower.includes("architecture")) {
+    if (!prep) {
+      return { reply: `### 🎙️ Interview Prep\n\nNo interview invitations are in the current inbox, so there is nothing to prepare yet.` };
+    }
+    const topics = prep.topics.map(t => `- **${t.topic}**:\n  ${t.notes}`).join('\n');
     return {
-      reply: `### 🎙️ Technical Interview Briefing: Stripe\n\n` +
-        `**Role:** Staff Full-Stack Engineer\n` +
-        `**Round:** Round 2 — Systems Architecture & Idempotency\n` +
-        `**Interviewer:** David Zhang (Director of Engineering, Core Billing)\n\n` +
-        `#### Key Pillars to Cover:\n` +
-        `- **Idempotency Keys in Payment APIs**:\n  Redis distributed locks with 120s TTL and Transactional Outbox pattern.\n` +
-        `- **Event-Driven Retries & Webhooks**:\n  Exponential backoff with decorrelated jitter to prevent thundering herds.\n` +
-        `- **Zero-Downtime Schema Migrations**:\n  Expand/Contract (Parallel Run) strategy for live database tables.\n\n` +
-        `#### 💡 Coaching Tip:\n` +
-        `Mention that client requests submit a UUIDv4 in the \`Idempotency-Key\` header to prevent double billing.`
+      reply: `### 🎙️ Technical Interview Briefing: ${prep.company}\n\n` +
+        `**Role:** ${prep.role}\n` +
+        `**Round:** ${prep.round}\n` +
+        `**Invited:** ${prep.invitedOn} (${prep.daysSinceInvite} days ago)\n\n` +
+        `#### Key Topics from the Invitation:\n` +
+        `${topics}\n\n` +
+        `#### 💡 Logistics:\n${prep.logistics}`
     };
   }
-  
-  if (msgLower.includes("scam") || msgLower.includes("apex") || msgLower.includes("fraud") || msgLower.includes("fake")) {
+
+  if (msgLower.includes("scam") || msgLower.includes("fraud") || msgLower.includes("fake") || msgLower.includes("threat")) {
+    const lines = scams.map(item => {
+      const families = (item.scamFindings || []).map(f => f.family).join(' + ') || 'flagged by heuristics';
+      return `- **${item.company}** (\`${item.sender}\`): ${families}`;
+    }).join('\n');
     return {
       reply: `### 🛡️ Autonomous Scam Radar Report\n\n` +
-        `4 fraudulent phishing and extortion campaigns were quarantined:\n\n` +
-        `- **Apex Global**: Demanded ₹4,500 / $5,000 mandatory training & onboarding fee.\n` +
-        `- **Global Tech**: Recruiter sent email from \`google.recruiter.hr@gmail.com\` free-mail.\n` +
-        `- **NexaCorp**: Demanded immediate upload of PAN card & Aadhaar before any interview.\n` +
-        `- **Swift Logistics**: Demanded $500 crypto deposit for home workstation equipment.\n\n` +
-        `**Golden Rule:** Legitimate technology employers never charge candidates money for interviews or laptops!`
+        `${scams.length} fraudulent campaigns were quarantined:\n\n${lines}\n\n` +
+        `**Golden Rule:** legitimate employers never charge candidates money, never recruit from free-mail domains, and never ask for Aadhaar / PAN before an interview.`
     };
   }
-  
-  if (msgLower.includes("follow") || msgLower.includes("nudge") || msgLower.includes("figma") || msgLower.includes("canva")) {
+
+  if (msgLower.includes("follow") || msgLower.includes("nudge") || msgLower.includes("draft") || msgLower.includes("silence")) {
+    const target = followups.find(e => e.company.toLowerCase().split(' ')[0] && msgLower.includes(e.company.toLowerCase().split(' ')[0])) || followups[0];
+    if (!target || !target.followUpDraft) {
+      return { reply: `### ✍️ Follow-Up Queue\n\nNo application is past the 7-day silence threshold as of ${asOf}.` };
+    }
+    const draft = target.followUpDraft;
     return {
-      reply: `### ✍️ Generated Follow-Up Nudge: Figma\n\n` +
-        `- **Role:** Senior Frontend Systems Engineer\n` +
-        `- **Status:** 8 days of recruiter silence (Latency SLA breached)\n\n` +
-        `**Subject:** \`Following up on application: Senior Frontend Systems Engineer — Alex Chen\`\n\n` +
-        `\`\`\`text\nDear Figma Hiring Team,\n\nI hope your week is off to a great start.\n\nI am following up on my application for the Senior Frontend Systems Engineer role submitted 8 days ago. I remain passionate about Figma's collaborative canvas performance and would love to discuss how my distributed systems experience can contribute to the team.\n\nThank you for your time and consideration.\n\nBest regards,\nAlex Chen\n\`\`\``
+      reply: `### ✍️ Generated Follow-Up Nudge: ${target.company}\n\n` +
+        `- **Role:** ${target.role}\n` +
+        `- **Status:** ${target.daysAgo} days of silence (applied ${target.date})\n\n` +
+        `**Subject:** \`${draft.subject}\`\n\n` +
+        `\`\`\`text\n${draft.body}\n\`\`\``
     };
   }
-  
-  if (msgLower.includes("offer") || msgLower.includes("datadog") || msgLower.includes("salary") || msgLower.includes("negotiat")) {
+
+  if (msgLower.includes("offer") || msgLower.includes("salary") || msgLower.includes("negotiat")) {
+    if (!offers.length) {
+      return { reply: `### 💰 Offer Review\n\nNo offer is in the sample inbox yet; the board shows applications still in review.` };
+    }
+    const offer = offers[0];
     return {
-      reply: `### 💰 Offer Analysis & Negotiation Strategy: Datadog\n\n` +
-        `- **Role:** Senior Distributed Systems Engineer\n` +
-        `- **Package:** $210,000 Base + $90,000 Equity/yr = **$300,000 TC**\n\n` +
-        `#### 🎯 Recommended Counter-Offer:\n` +
-        `1. Counter at **$225,000 Base** (+7.1%) citing competitive peer banding.\n` +
-        `2. Request a **$30,000 Sign-on Bonus** to offset unvested equity from your recent layoff.\n` +
-        `3. Leverage your active **Stripe Round 2** interview loop for timeline extension.`
+      reply: `### 💰 Offer On The Table: ${offer.company}\n\n` +
+        `- **Role:** ${offer.role}\n` +
+        `- **Compensation stated:** ${offer.salary}\n` +
+        `- **Location:** ${offer.location}\n\n` +
+        `**Check before signing:** confirm base, equity and signing bonus in the written agreement, ask for the vesting schedule, and compare against any other active loop before accepting.`
     };
   }
-  
+
   return {
     reply: `### 💡 Career Telemetry Analysis\n\n` +
-      `Here is your live search snapshot:\n` +
-      `- **🎯 Active Interviews (${stats.interview})**: Stripe, Airbnb, Datadog\n` +
-      `- **⏰ Overdue Applications (${stats.followUpsDue})**: Figma, Canva, Ramp, Brex\n` +
-      `- **🎉 Confirmed Offer**: Datadog ($300k TC)\n` +
-      `- **🛡️ Neutralized Scams**: 4 malicious attacks blocked\n\n` +
-      `Try asking: *"Prep me for Stripe"*, *"Why was Apex Global flagged?"*, or *"Draft a follow-up for Figma"*!`
+      `Here is your live search snapshot (as of ${asOf}):\n` +
+      `- **🎯 Active Interviews (${interviews.length})**: ${interviews.map(e => e.company).join(', ') || 'none'}\n` +
+      `- **⏰ Overdue Applications (${followups.length})**: ${followups.map(e => e.company).join(', ') || 'none'}\n` +
+      `- **🎉 Confirmed Offer**: ${offers.length ? offers[0].company : 'none yet'}\n` +
+      `- **🛡️ Neutralized Scams**: ${scams.length} campaigns blocked\n\n` +
+      `Try asking: *"Prep me for my next interview"*, *"Show quarantined scams"*, or *"Draft a follow-up"*.`
   };
 }
 

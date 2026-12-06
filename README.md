@@ -75,6 +75,38 @@ Identifies and isolates fraudulent recruitment vectors before identity or financ
 
 ---
 
+## 🧪 The 20-Email Demo (what the app actually proves)
+
+The demo replays a fixed sample inbox (`emails.json`, 20 messages) and derives
+every board state from the email text and dates. Nothing is pre-baked into the
+board columns.
+
+- **Reference "today"**: the newest email in the sample inbox (currently
+  **2026-11-02**). Override it with `JOBHUNT_TODAY=YYYY-MM-DD` to evaluate the
+  same inbox against a real calendar day.
+- **Tracker board**: one card per non-scam email in applied / interview /
+  offer / rejected.
+- **Scam radar**: red cards with the matched words and one of the three rule
+  families — advance fee, free-mail corporate spoofing, or Aadhaar/PAN
+  harvesting before an interview.
+- **Follow-ups**: applications still in `applied` with **7 or more days of
+  silence** (date difference, not a stored counter) get a pre-written nudge.
+- **Interview prep**: generated for the most advanced round in the inbox
+  (currently Stripe, Round 2) from that email's own topic words.
+
+Run the engine and inspect the output without a browser:
+
+```bash
+python autopilot.py                 # prints the triage report
+python autopilot.py --serve --port 8000
+python autopilot.py --check-embedded # fails if app.js drifts from emails.json
+```
+
+`app.js` carries an embedded copy of the inbox for offline/static hosting.
+After editing `emails.json`, refresh it with
+`python autopilot.py --export-embedded` (the static build also fetches
+`emails.json` directly, so the two cannot silently disagree).
+
 ## 🏃 Getting Started & Local Development
 
 ### Prerequisites

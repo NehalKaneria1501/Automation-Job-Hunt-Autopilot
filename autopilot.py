@@ -24,6 +24,9 @@ from datetime import datetime
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 import urllib.parse
 import urllib.request
+from datetime import date as _date
+
+import triage_rules as rules
 
 # Ensure utf-8 encoding on Windows consoles
 if hasattr(sys.stdout, "reconfigure"):
@@ -35,9 +38,8 @@ if hasattr(sys.stdout, "reconfigure"):
 DATA_FILE = os.path.join(os.path.dirname(__file__), "emails.json")
 DB_FILE = os.path.join(os.path.dirname(__file__), "autopilot.db")
 
-FREE_MAIL_DOMAINS = {
-    "gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "rediffmail.com", "mail.com", "proton.me"
-}
+FREE_MAIL_DOMAINS = rules.FREE_MAIL_DOMAINS
+RULES_VERSION = "2026-12-06.2"
 
 def get_db():
     conn = sqlite3.connect(DB_FILE)
@@ -77,13 +79,29 @@ def init_db():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    c.execute("PRAGMA table_info(applications)")
+    columns = {row[1] for row in c.fetchall()}
+    if "scam_findings" not in columns:
+        c.execute("ALTER TABLE applications ADD COLUMN scam_findings TEXT DEFAULT '[]'")
+    c.execute("""
+        CREATE TABLE IF NOT EXISTS meta (
+            key TEXT PRIMARY KEY,
+            value TEXT
+        )
+    """)
     conn.commit()
 
-    # Check if empty, seed from emails.json
+    # Seed from emails.json on first run, or when the rule set changes so an
+    # old autopilot.db can never serve stale classifications.
     c.execute("SELECT COUNT(*) FROM applications")
     count = c.fetchone()[0]
-    if count == 0 and os.path.exists(DATA_FILE):
+    c.execute("SELECT value FROM meta WHERE key = 'rules_version'")
+    row = c.fetchone()
+    stored_version = row["value"] if row else None
+    if os.path.exists(DATA_FILE) and (count == 0 or stored_version != RULES_VERSION):
         seed_db_from_emails(conn)
+        c.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('rules_version', ?)", (RULES_VERSION,))
+        conn.commit()
     conn.close()
 
 def seed_db_from_emails(conn=None):
@@ -93,15 +111,16 @@ def seed_db_from_emails(conn=None):
         close_after = True
 
     emails = load_emails()
+    as_of = rules.reference_date(emails)
     c = conn.cursor()
     c.execute("DELETE FROM applications")
     c.execute("DELETE FROM threat_logs")
 
     for e in emails:
-        evaluated = evaluate_email_security_and_status(e)
+        evaluated = rules.classify(e, as_of)
         c.execute("""
-            INSERT INTO applications (id, company, role, sender, subject, body, date, days_ago, salary, location, status, is_scam, scam_reasons, notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO applications (id, company, role, sender, subject, body, date, days_ago, salary, location, status, is_scam, scam_reasons, scam_findings, notes)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             e.get("id"),
             e.get("company"),
@@ -110,12 +129,13 @@ def seed_db_from_emails(conn=None):
             e.get("subject"),
             e.get("body"),
             e.get("date"),
-            e.get("daysAgo", 0),
+            evaluated["daysAgo"],
             e.get("salary", "Competitive"),
             e.get("location", "Remote"),
             evaluated["status"],
             1 if evaluated["isScam"] else 0,
             json.dumps(evaluated["scamReasons"]),
+            json.dumps(evaluated["scamFindings"]),
             ""
         ))
         if evaluated["isScam"]:
@@ -140,98 +160,21 @@ def load_emails(filepath=DATA_FILE):
         return json.load(f)
 
 def extract_domain(email_address):
-    match = re.search(r"@([\w.-]+)", email_address)
-    return match.group(1).lower() if match else ""
+    return rules.extract_domain(email_address)
 
-def evaluate_email_security_and_status(email):
-    sender = email.get("sender", "")
-    subject = email.get("subject", "")
-    body = email.get("body", "")
-    days_ago = email.get("daysAgo", 0)
-    
-    sender_domain = extract_domain(sender)
-    combined_text = f"{subject}\n{body}".lower()
-    
-    is_scam = False
-    scam_reasons = []
-    
-    # Rule 1: Advance Fee Demands
-    fee_keywords = [
-        "training fee", "equipment & training fee", "refundable equipment",
-        "courier charge", "anti-cheating assessment fees", "mandatory refundable",
-        "deposit of ₹", "deposit of $", "deposit ₹", "deposit $", "gpay/phonepe", "zelle", "crypto", "courier insurance fee"
-    ]
-    matched_fee = [kw for kw in fee_keywords if kw in combined_text]
-    if matched_fee:
-        is_scam = True
-        scam_reasons.append(
-            "Advance Fee Scam: Demands upfront monetary payment (e.g. equipment deposit / training fee) before onboarding."
-        )
-        
-    # Rule 2: Free-mail sender impersonating corporate enterprise
-    is_freemail = sender_domain in FREE_MAIL_DOMAINS
-    corporate_offer_cues = [
-        "selected", "immediate offer", "congratulations", "urgent document",
-        "direct selection", "appointment letter", "salary is $", "lpa", "selected without"
-    ]
-    if is_freemail and any(cue in combined_text for cue in corporate_offer_cues):
-        is_scam = True
-        scam_reasons.append(
-            f"Free-mail Corporate Spoofing: Sender (@{sender_domain}) poses as a corporate hiring entity without an enterprise domain."
-        )
-
-    # Rule 3: Premature sensitive document harvesting (Aadhaar / PAN / Bank details)
-    pii_keywords = ["aadhaar", "pan card", "bank passbook", "pan and aadhaar"]
-    premature_cues = ["prior to interview", "before scheduling", "before technical", "prior to any", "within 12 hours", "within 24 hours", "prior to issuing"]
-    has_pii = any(k in combined_text for k in pii_keywords)
-    has_premature = any(c in combined_text for c in premature_cues)
-    if has_pii and (has_premature or is_freemail or "micros0ft" in sender_domain):
-        is_scam = True
-        scam_reasons.append(
-            "Identity Theft & PII Harvesting: Demands sensitive government IDs (Aadhaar / PAN / Bank Passbook) prior to any interview rounds."
-        )
-        
-    # Status Classification
-    if is_scam:
-        status = "scam"
-    elif "offer letter" in combined_text or "ecstatic to extend an offer" in combined_text:
-        status = "offer"
-    elif any(kw in combined_text for kw in ["interview", "screening", "walkthrough", "technical chat", "calendly.com", "meta.avature.net"]):
-        status = "interview"
-    elif any(kw in combined_text for kw in ["not to move forward", "not moving forward", "other candidates", "pursue candidates", "unfortunately", "filled this position"]):
-        status = "rejected"
-    else:
-        status = "applied"
-        
-    follow_up_due = (status == "applied" and days_ago >= 7)
-    
-    # Auto-generate customized follow-up draft
-    follow_up_draft = None
-    if follow_up_due:
-        company = email.get("company", "the team")
-        role = email.get("role", "the role")
-        date_str = email.get("date", "recently")
-        follow_up_draft = {
-            "subject": f"Following up on application: {role} — Alex Chen",
-            "body": (
-                f"Dear {company} Hiring Team,\n\n"
-                f"I hope you are having a productive week.\n\n"
-                f"I am writing to respectfully follow up on my application for the {role} role, "
-                f"submitted on {date_str} ({days_ago} days ago).\n\n"
-                f"I remain deeply interested in {company}'s engineering mission and would welcome "
-                f"the opportunity to discuss how my background in distributed systems and platform reliability "
-                f"can add immediate value.\n\n"
-                f"Thank you for your time and consideration.\n\n"
-                f"Best regards,\nAlex Chen\nhttps://linkedin.com/in/alexchen • https://github.com/alexchen"
-            )
-        }
-        
+def evaluate_email_security_and_status(email, as_of=None):
+    """Backwards-compatible wrapper around the shared triage rules."""
+    if as_of is None:
+        as_of = rules.reference_date([email])
+    result = rules.classify(email, as_of)
     return {
-        "status": status,
-        "isScam": is_scam,
-        "scamReasons": scam_reasons,
-        "followUpDue": follow_up_due,
-        "followUpDraft": follow_up_draft
+        "status": result["status"],
+        "isScam": result["isScam"],
+        "scamReasons": result["scamReasons"],
+        "scamFindings": result["scamFindings"],
+        "followUpDue": result["followUpDue"],
+        "followUpDraft": result["followUpDraft"],
+        "daysAgo": result["daysAgo"],
     }
 
 def run_triage():
@@ -240,7 +183,12 @@ def run_triage():
     c = conn.cursor()
     c.execute("SELECT * FROM applications ORDER BY id ASC")
     rows = c.fetchall()
-    
+
+    as_of = rules.reference_date(
+        [{"date": row["date"]} for row in rows],
+        override=os.environ.get("JOBHUNT_TODAY"),
+    )
+
     processed = []
     stats = {
         "total": len(rows),
@@ -249,27 +197,18 @@ def run_triage():
         "offer": 0,
         "rejected": 0,
         "scams": 0,
-        "followUpsDue": 0
+        "followUpsDue": 0,
     }
+    family_counts: dict[str, int] = {}
 
     for row in rows:
         reasons = json.loads(row["scam_reasons"]) if row["scam_reasons"] else []
-        follow_up_due = (row["status"] == "applied" and row["days_ago"] >= 7)
-        follow_up_draft = None
-        if follow_up_due:
-            follow_up_draft = {
-                "subject": f"Following up on application: {row['role']} — Alex Chen",
-                "body": (
-                    f"Dear {row['company']} Hiring Team,\n\n"
-                    f"I hope you are having a productive week.\n\n"
-                    f"I am writing to respectfully follow up on my application for the {row['role']} role, "
-                    f"submitted on {row['date']} ({row['days_ago']} days ago).\n\n"
-                    f"I remain deeply interested in {row['company']}'s engineering mission and would welcome "
-                    f"the opportunity to discuss how my background in distributed systems can add value.\n\n"
-                    f"Thank you for your time and consideration.\n\n"
-                    f"Best regards,\nAlex Chen\nhttps://linkedin.com/in/alexchen"
-                )
-            }
+        findings = json.loads(row["scam_findings"]) if row["scam_findings"] else []
+        silence_days = rules.days_since(row["date"], as_of)
+        status = row["status"]
+        follow_up_due = status == "applied" and silence_days >= 7
+        row_dict = {key: row[key] for key in row.keys()}
+        follow_up_draft = rules.build_followup_draft(row_dict, silence_days) if follow_up_due else None
 
         item = {
             "id": row["id"],
@@ -279,58 +218,47 @@ def run_triage():
             "subject": row["subject"],
             "body": row["body"],
             "date": row["date"],
-            "daysAgo": row["days_ago"],
+            "daysAgo": silence_days,
             "salary": row["salary"],
             "location": row["location"],
-            "evaluatedStatus": row["status"],
+            "evaluatedStatus": status,
             "isScam": bool(row["is_scam"]),
             "scamReasons": reasons,
+            "scamFindings": findings,
             "followUpDue": follow_up_due,
             "followUpDraft": follow_up_draft,
-            "notes": row["notes"]
+            "notes": row["notes"],
         }
         processed.append(item)
 
         if item["isScam"]:
             stats["scams"] += 1
+            for finding in findings:
+                family = finding.get("family", "Other")
+                family_counts[family] = family_counts.get(family, 0) + 1
         else:
             stats[item["evaluatedStatus"]] = stats.get(item["evaluatedStatus"], 0) + 1
-            
+
         if item["followUpDue"]:
             stats["followUpsDue"] += 1
 
     conn.close()
 
-    interview_prep = {
-        "company": "Stripe",
-        "role": "Staff Full-Stack Engineer",
-        "interviewRound": "Round 2 — Systems Architecture & Idempotency",
-        "interviewer": "David Zhang (Director of Engineering, Core Billing)",
-        "coreTopics": [
-            {
-                "topic": "Idempotency Keys in Payment APIs",
-                "notes": "Discuss distributed locking via Redis with TTLs, request hashing to prevent double charging, and Transactional Outbox pattern."
-            },
-            {
-                "topic": "Event-Driven Webhooks & Retries",
-                "notes": "Exponential backoff with decorrelated jitter to prevent thundering herds on merchant endpoints, DLQs, and manual replay tools."
-            },
-            {
-                "topic": "Zero-Downtime Schema Migrations",
-                "notes": "Expand/Contract (Parallel Run) strategy for live database tables undergoing high transactional throughput without table locks."
-            }
-        ]
-    }
+    interview_prep = rules.build_interview_prep(processed, as_of)
 
     return {
         "stats": stats,
         "emails": processed,
         "interviewPrep": interview_prep,
+        "scamFamilies": family_counts,
+        "asOf": as_of.isoformat(),
+        "asOfLabel": as_of.strftime("%-d %b %Y"),
+        "rulesVersion": RULES_VERSION,
         "database": {
             "type": "sqlite3",
             "file": "autopilot.db",
-            "active": True
-        }
+            "active": True,
+        },
     }
 
 def call_gemini_api(prompt: str, system_instruction: str) -> str:
@@ -393,7 +321,11 @@ def handle_ai_chat(message: str, history: list = None) -> dict:
     triage_data = run_triage()
     stats = triage_data.get("stats", {})
     emails = triage_data.get("emails", [])
-    interview_prep = triage_data.get("interviewPrep", {})
+    interview_prep = triage_data.get("interviewPrep") or {}
+    interviews = [e for e in emails if e.get("evaluatedStatus") == "interview"]
+    offers = [e for e in emails if e.get("evaluatedStatus") == "offer"]
+    followups = [e for e in emails if e.get("followUpDue")]
+    scams = [e for e in emails if e.get("isScam")]
 
     msg_lower = message.lower().strip()
 
@@ -403,11 +335,12 @@ def handle_ai_chat(message: str, history: list = None) -> dict:
         f"You are grounded in the user's live SQLite database (`autopilot.db`).\n"
         f"Current Live Stats:\n"
         f"- Total Applications Tracked: {stats.get('total', 0)}\n"
-        f"- Active Interviews: {stats.get('interview', 0)} (Stripe Staff Full-Stack, Airbnb Staff Eng, Datadog Senior Eng)\n"
-        f"- Verified Offers: {stats.get('offer', 0)} (Datadog: $210k base + $90k equity = $300k TC)\n"
-        f"- Follow-ups Overdue (>7d silence): {stats.get('followUpsDue', 0)} (Figma 8d, Canva 10d, Ramp 12d, Brex 9d)\n"
-        f"- Quarantined Scams: {stats.get('scams', 0)} (Apex Global $5000 fee, Global Tech gmail imposter, NexaCorp Aadhaar/PAN extortion, Swift Logistics crypto deposit)\n"
-        f"Upcoming Round: Stripe Round 2 with David Zhang on Systems Architecture & Idempotency.\n\n"
+        f"- Active Interviews: {stats.get('interview', 0)} ({', '.join(e['company'] for e in interviews) or 'none'})\n"
+        f"- Verified Offers: {stats.get('offer', 0)} ({'; '.join(e['company'] + ' at ' + str(e.get('salary')) for e in offers) or 'none'})\n"
+        f"- Follow-ups Overdue (>=7d silence): {stats.get('followUpsDue', 0)} ({', '.join(e['company'] + ' ' + str(e['daysAgo']) + 'd' for e in followups) or 'none'})\n"
+        f"- Quarantined Scams: {stats.get('scams', 0)} ({', '.join(e['company'] for e in scams) or 'none'})\n"
+        f"- Reference date (today): {triage_data.get('asOf')}\n"
+        f"- Next interview: {interview_prep.get('company', 'none')} {interview_prep.get('round', '')}.\n\n"
         f"Provide crisp, structured responses using GitHub-flavored markdown with bold section headers and bullet points."
     )
 
@@ -431,13 +364,13 @@ def handle_ai_chat(message: str, history: list = None) -> dict:
         reply = (
             f"### 📊 Live Career Pipeline Briefing\n\n"
             f"Here is your real-time status grounded in SQLite (`autopilot.db`):\n\n"
-            f"- **Total Applications Tracked**: {stats.get('total', 20)}\n"
-            f"- **🎯 Active Interviews ({stats.get('interview', 3)})**: Stripe (Staff Full-Stack), Airbnb (Staff Eng), Datadog (Senior Distributed Systems)\n"
-            f"- **🎉 Valid Offers ({stats.get('offer', 1)})**: Datadog ($210k base + $90k equity = **$300,000 TC**)\n"
-            f"- **⏰ Follow-ups Overdue ({stats.get('followUpsDue', 4)})**: Figma (8d silent), Canva (10d), Ramp (12d), Brex (9d)\n"
-            f"- **🛡️ Quarantined Scams ({stats.get('scams', 4)})**: 4 hostile campaigns blocked with forensic threat signatures\n"
-            f"- **❌ Rejections Logged ({stats.get('rejected', 8)})**: 8 archived applications\n\n"
-            f"**Recommended Action:** Focus prep on **Stripe Round 2** (tomorrow) and copy the generated nudge for **Figma**."
+            f"- **Total Emails Triaged**: {stats.get('total', 0)} (reference date {triage_data.get('asOf')})\n"
+            f"- **🎯 Active Interviews ({stats.get('interview', 0)})**: {', '.join(e['company'] for e in interviews) or 'none'}\n"
+            f"- **🎉 Valid Offers ({stats.get('offer', 0)})**: {', '.join(e['company'] + ' (' + str(e.get('salary')) + ')' for e in offers) or 'none'}\n"
+            f"- **⏰ Follow-ups Overdue ({stats.get('followUpsDue', 0)})**: {', '.join(e['company'] + ' (' + str(e['daysAgo']) + 'd silent)' for e in followups) or 'none'}\n"
+            f"- **🛡️ Quarantined Scams ({stats.get('scams', 0)})**: {', '.join(e['company'] for e in scams) or 'none'}\n"
+            f"- **❌ Rejections Logged ({stats.get('rejected', 0)})**: {stats.get('rejected', 0)} archived applications\n\n"
+            f"**Recommended Action:** Prepare for **{interview_prep.get('company', 'your next interview')} {interview_prep.get('round', '')}** and send the drafted nudge to **{followups[0]['company'] if followups else 'no one — the queue is clear'}**."
         )
         return {
             "reply": reply,
@@ -449,20 +382,17 @@ def handle_ai_chat(message: str, history: list = None) -> dict:
     # Interview Prep & Coaching
     if any(k in msg_lower for k in ["stripe", "david zhang", "prep", "interview", "idempotency", "architecture", "system design"]):
         topics_md = ""
-        for t in interview_prep.get("coreTopics", []):
+        for t in interview_prep.get("topics", []):
             topics_md += f"- **{t['topic']}**:\n  {t['notes']}\n"
         reply = (
-            f"### 🎙️ Technical Interview Briefing: {interview_prep.get('company', 'Stripe')}\n\n"
-            f"**Role:** {interview_prep.get('role', 'Staff Full-Stack Engineer')}\n"
-            f"**Round:** {interview_prep.get('interviewRound', 'Round 2 — Systems Architecture & Idempotency')}\n"
-            f"**Interviewer:** {interview_prep.get('interviewer', 'David Zhang')}\n\n"
-            f"#### Key Architectural Pillars to Master:\n"
+            f"### 🎙️ Technical Interview Briefing: {interview_prep.get('company', 'your next interview')}\n\n"
+            f"**Role:** {interview_prep.get('role', '')}\n"
+            f"**Round:** {interview_prep.get('round', '')}\n"
+            f"**Invited:** {interview_prep.get('invitedOn', '')} ({interview_prep.get('daysSinceInvite', 0)} days ago)\n\n"
+            f"#### Key Topics from the Invitation:\n"
             f"{topics_md}\n"
-            f"#### 💡 Executive Coaching Tip:\n"
-            f"When David asks how Stripe prevents double-charging during network drops:\n"
-            f"1. Explain that clients generate a UUIDv4 `Idempotency-Key` header with each POST request.\n"
-            f"2. Stripe obtains a distributed lock in Redis with a 120s TTL.\n"
-            f"3. If a cached payload exists, replay it immediately; otherwise proceed with ACID commit and cache result in DB."
+            f"#### 💡 Coaching Tip:\n"
+            f"{interview_prep.get('logistics', 'Reply with two or three concrete time slots.')}\n"
         )
         return {
             "reply": reply,
@@ -496,12 +426,7 @@ def handle_ai_chat(message: str, history: list = None) -> dict:
 
     # Follow-up Nudges
     if any(k in msg_lower for k in ["follow", "nudge", "figma", "canva", "ramp", "brex", "draft", "silence", "latency", "email"]):
-        company_kw = "figma"
-        for c in ["figma", "canva", "ramp", "brex"]:
-            if c in msg_lower:
-                company_kw = c
-                break
-        target = next((e for e in emails if company_kw in e.get("company", "").lower()), None)
+        target = next((e for e in followups if e.get("company", "").lower() in msg_lower), None)
         if not target:
             target = next((e for e in emails if e.get("followUpDue")), None)
 
@@ -525,34 +450,37 @@ def handle_ai_chat(message: str, history: list = None) -> dict:
         }
 
     # Offer Evaluation & Negotiation
-    if any(k in msg_lower for k in ["offer", "negotiate", "salary", "compensation", "datadog", "equity"]):
-        reply = (
-            f"### 💰 Offer Analysis & Negotiation Strategy: Datadog\n\n"
-            f"- **Position:** Senior Distributed Systems Engineer\n"
-            f"- **Base Salary:** $210,000 / yr\n"
-            f"- **Equity:** $90,000 / yr (RSUs over 4-year vesting schedule)\n"
-            f"- **Total Comp (Year 1):** **$300,000**\n\n"
-            f"#### 🎯 Recommended Counter-Offer Strategy:\n"
-            f"1. **Bargaining Leverage:** Your active loop with **Stripe** (Staff level) provides powerful market proof.\n"
-            f"2. **Target Base:** Counter at **$225,000 base** (+7.1%) citing competitive peer bandings.\n"
-            f"3. **Sign-on Bonus:** Request a **$30,000 sign-on bonus** to offset unvested equity left behind at your previous employer.\n"
-            f"4. **Acceptance Window:** Request a 7-day decision extension to conclude your Stripe loop."
-        )
+    if any(k in msg_lower for k in ["offer", "negotiate", "salary", "compensation", "equity"]):
+        if offers:
+            offer = offers[0]
+            reply = (
+                f"### 💰 Offer On The Table: {offer['company']}\n\n"
+                f"- **Role:** {offer['role']}\n"
+                f"- **Compensation stated in the email:** {offer.get('salary')}\n"
+                f"- **Location:** {offer.get('location')}\n"
+                f"- **Invited:** {offer.get('date')} ({offer.get('daysAgo')} days ago)\n\n"
+                "#### Check before signing:\n"
+                "1. Confirm the written offer matches the email summary (base, equity, signing bonus).\n"
+                "2. Ask for the full benefits and equity vesting schedule in writing.\n"
+                "3. Compare against any other active loop before accepting; do not let a deadline pressure you into skipping the comparison.\n"
+            )
+        else:
+            reply = "No offer appears in the sample inbox yet, so there is nothing to negotiate. The board currently shows applications still in review."
         return {
             "reply": reply,
             "intent": "offer_negotiation",
             "source": "python-intelligence-engine",
-            "suggested_prompts": ["Draft counter-offer email", "Prep me for Stripe Round 2", "Pipeline briefing"]
+            "suggested_prompts": ["Give me a pipeline briefing", "Prep me for my next interview", "Show quarantined scams"]
         }
 
     # General Fallback
     reply = (
         f"### 💡 Career Telemetry Analysis\n\n"
         f"I've analyzed your query against your live SQLite database records (`autopilot.db`):\n\n"
-        f"- **🎯 Active Interview Loops**: {stats.get('interview', 3)} active (Priority: **Stripe Round 2** with David Zhang)\n"
-        f"- **⏰ Overdue Applications**: {stats.get('followUpsDue', 4)} awaiting nudges (Figma, Canva, Ramp, Brex)\n"
-        f"- **🎉 Confirmed Offer**: Datadog ($300k TC)\n"
-        f"- **🛡️ Quarantined Scams**: 4 malicious offers safely neutralized\n\n"
+        f"- **🎯 Active Interview Loops**: {stats.get('interview', 0)} ({', '.join(e['company'] for e in interviews) or 'none'})\n"
+        f"- **⏰ Overdue Applications**: {stats.get('followUpsDue', 0)} ({', '.join(e['company'] for e in followups) or 'none'})\n"
+        f"- **🎉 Confirmed Offer**: {offers[0]['company'] + ' (' + str(offers[0].get('salary')) + ')' if offers else 'none'}\n"
+        f"- **🛡️ Quarantined Scams**: {stats.get('scams', 0)} neutralized\n\n"
         f"How would you like to proceed? Select a quick prompt below or type any question."
     )
     return {
@@ -950,6 +878,41 @@ def start_server(port=8000, max_retries=10):
         print("\nShutting down Autopilot server.")
         httpd.server_close()
 
+def embedded_block(emails=None):
+    emails = emails if emails is not None else load_emails()
+    payload = json.dumps(emails, indent=2, ensure_ascii=False)
+    indented = "\n".join("  " + line if line else line for line in payload.splitlines())
+    return f"const EMBEDDED_EMAILS = {indented};\n"
+
+
+def sync_embedded(write=True):
+    """Rewrite the JS fallback dataset from emails.json; return True if changed."""
+    emails = load_emails()
+    block = embedded_block(emails)
+    targets = ["app.js", "Job Hunt Autopilot.js"]
+    changed = False
+    for name in targets:
+        path = os.path.join(os.path.dirname(__file__), name)
+        if not os.path.exists(path):
+            continue
+        source = open(path, "r", encoding="utf-8").read()
+        start = source.find("const EMBEDDED_EMAILS = ")
+        if start == -1:
+            print(f"⚠️  {name}: EMBEDDED_EMAILS block not found")
+            continue
+        end = source.find(";\n", start) + 2
+        current = source[start:end]
+        if current != block:
+            changed = True
+            if write:
+                source = source[:start] + block + source[end:]
+                open(path, "w", encoding="utf-8").write(source)
+                print(f"✅ {name}: embedded dataset synced from emails.json")
+        else:
+            print(f"✅ {name}: embedded dataset already in sync")
+    return changed
+
+
 def main():
     if "--serve" in sys.argv:
         port = 8000
@@ -958,6 +921,13 @@ def main():
             if idx + 1 < len(sys.argv):
                 port = int(sys.argv[idx + 1])
         start_server(port)
+    elif "--export-embedded" in sys.argv:
+        sync_embedded(write=True)
+    elif "--check-embedded" in sys.argv:
+        if sync_embedded(write=False):
+            print("❌ EMBEDDED_EMAILS in app.js is out of sync with emails.json")
+            sys.exit(1)
+        print("✅ Embedded fallback matches emails.json")
     elif "--export" in sys.argv:
         idx = sys.argv.index("--export")
         out_file = sys.argv[idx + 1] if idx + 1 < len(sys.argv) else "triage_export.json"
@@ -973,18 +943,19 @@ def main():
 
 def print_cli_report(triage_data):
     stats = triage_data["stats"]
-    print("\n" + "=" * 70)
+    print("\n" + "=" * 74)
     print(" 🚀  JOB HUNT AUTOPILOT — INBOX TRIAGE & SCAM RADAR")
-    print("=" * 70)
-    print(f" Total Emails Ingested   : {stats['total']}")
+    print("=" * 74)
+    print(f" Reference date (today)   : {triage_data.get('asOf')} ({triage_data.get('asOfLabel')})")
+    print(f" Total Emails Ingested    : {stats['total']}")
     print(f" ⏳ Awaiting Reply (Applied): {stats['applied']}")
-    print(f" 🎯 Active Interviews    : {stats['interview']}")
+    print(f" 🎯 Active Interviews     : {stats['interview']}")
     print(f" 🏆 Legitimate Offers     : {stats['offer']}")
     print(f" 🚫 Rejections Logged     : {stats['rejected']}")
-    print(f" ⚠️  Fake Offers Blocked  : {stats['scams']} [100% QUARANTINED]")
-    print(f" ⏰ Follow-ups Due (>7d)  : {stats['followUpsDue']}")
-    print("-" * 70)
-    
+    print(f" ⚠️  Fake Offers Blocked   : {stats['scams']} [100% QUARANTINED]")
+    print(f" ⏰ Follow-ups Due (>=7d) : {stats['followUpsDue']}")
+    print("-" * 74)
+
     print("\n🚨  QUARANTINED FAKE OFFERS & ADVANCE FEE SCAMS:")
     for e in triage_data["emails"]:
         if e["isScam"]:
@@ -992,20 +963,21 @@ def print_cli_report(triage_data):
             print(f"    From: {e['sender']} | Date: {e['date']}")
             for reason in e["scamReasons"]:
                 print(f"    ❌ FLAG: {reason}")
-                
-    print("\n⏰  APPLICATIONS REQUIRING FOLLOW-UP (>7 DAYS SILENCE):")
+
+    print("\n⏰  APPLICATIONS REQUIRING FOLLOW-UP (>=7 DAYS SILENCE):")
     for e in triage_data["emails"]:
         if e["followUpDue"]:
             print(f"  • {e['company']} ({e['role']}) — Applied {e['daysAgo']} days ago ({e['date']})")
-            
-    if triage_data.get("interviewPrep"):
-        prep = triage_data["interviewPrep"]
-        print(f"\n📚  STRETCH: UPCOMING INTERVIEW PREP NOTES — {prep['company']}")
-        print(f"  Role: {prep['role']} ({prep['interviewRound']})")
+
+    prep = triage_data.get("interviewPrep")
+    if prep:
+        print(f"\n📚  STRETCH: UPCOMING INTERVIEW PREP — {prep['company']} ({prep['round']})")
+        print(f"  Role: {prep['role']} | Invited {prep['invitedOn']} ({prep['daysSinceInvite']}d ago)")
         print("  Key Topics:")
-        for t in prep["coreTopics"]:
+        for t in prep["topics"]:
             print(f"   - {t['topic']}")
-    print("=" * 70 + "\n")
+        print(f"  Logistics: {prep['logistics']}")
+    print("=" * 74 + "\n")
 
 if __name__ == "__main__":
     main()

@@ -9,6 +9,7 @@
   <meta property="og:site_name" content="Job Hunt Autopilot">
   <meta name="twitter:url" content="https://job-hunt-autopilot.netlify.app/">
   <title>Job Hunt Autopilot — Executive Career Cockpit (Google Stitch)</title>
+  <link rel="icon" href="data:,">
 
     <!-- Runtime Console Filter & Extension Security Sandbox Guard -->
   <script>
@@ -1225,12 +1226,12 @@
         <div class="flex items-center gap-6">
           <div class="flex items-center gap-1.5">
             <span class="text-slate-400 uppercase text-[10px] font-bold">Tracked:</span>
-            <span class="font-bold text-slate-800">124 Applications</span>
+            <span class="font-bold text-slate-800" id="telemetry-total">20 Applications</span>
           </div>
           <span class="text-slate-300">•</span>
           <div class="flex items-center gap-1.5">
             <span class="text-slate-400 uppercase text-[10px] font-bold">Processed:</span>
-            <span class="font-bold text-indigo-600">20 Inbound Emails</span>
+            <span class="font-bold text-indigo-600" id="telemetry-parsed">20 Inbound Emails</span>
           </div>
           <span class="text-slate-300">•</span>
           <div class="flex items-center gap-1.5">
@@ -1815,6 +1816,7 @@
           </div>
 
           <div class="flex items-center gap-2">
+            <span id="asof-badge" class="text-[11px] font-mono font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg px-2.5 py-1">Sample inbox</span>
             <span class="text-xs text-slate-500 hidden sm:inline">Filter:</span>
             <select id="priority-filter" onchange="filterContent()" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none font-medium">
               <option value="all">All Priorities</option>
@@ -1932,7 +1934,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <h2 class="font-display font-extrabold text-lg tracking-tight">Active Scam Interceptor: Zero Compromise</h2>
-                <span class="text-[10px] bg-red-950/60 uppercase tracking-wider px-2 py-0.5 rounded font-mono font-bold">4 Flagged Inbound</span>
+                <span id="scam-flagged-count" class="text-[10px] bg-red-950/60 uppercase tracking-wider px-2 py-0.5 rounded font-mono font-bold">4 Flagged Inbound</span>
               </div>
               <p class="text-xs text-red-100 mt-0.5">Automated heuristics flag advance fees, free-mail corporate imposters, and premature Aadhaar/PAN extortion.</p>
             </div>
@@ -1950,6 +1952,9 @@
             </button>
           </div>
         </div>
+
+        <!-- Live rule-family summary (populated from the sample inbox) -->
+        <div id="scam-rule-summary" class="flex flex-wrap gap-3"></div>
 
         <!-- Siren & Security Shield Controls Strip -->
         <div class="bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs">
@@ -1989,14 +1994,14 @@
                 <h2 class="font-display font-extrabold text-lg tracking-tight">Autonomous Follow-Up Nudge Queue</h2>
                 <span class="text-[10px] bg-amber-700/60 uppercase tracking-wider px-2 py-0.5 rounded font-mono font-bold">Ghosting Buster</span>
               </div>
-              <p class="text-xs text-amber-100 mt-0.5">Recruiter replies drop significantly after 7 days of silence. 1-click professional follow-up nudges boost response rates by 34%.</p>
+              <p class="text-xs text-amber-100 mt-0.5">Recruiter replies drop significantly after 7 days of silence. 1-click professional follow-up nudges boost response rates by 34%. <span id="followup-asof" class="font-mono font-bold"></span></p>
             </div>
           </div>
           
           <div class="flex items-center gap-2">
             <button type="button" onclick="batchSendFollowups()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-amber-900 hover:bg-amber-50 text-xs font-bold shadow-md transition-all active:scale-95">
               <span class="material-symbols-outlined text-[18px]">checklist</span>
-              <span>Batch Send All (4)</span>
+              <span>Batch Send All (<span id="followup-batch-count">0</span>)</span>
             </button>
           </div>
         </div>
@@ -2004,21 +2009,21 @@
         <!-- Filter Sub-Tabs for Follow-ups (Due Now, Scheduled, Replied, Archive) -->
         <div class="flex items-center justify-between gap-4 bg-white p-3 rounded-2xl border border-slate-200">
           <div class="flex items-center gap-2 overflow-x-auto text-xs font-semibold">
-            <button type="button" onclick="filterFollowupTab('due')" class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 font-bold border border-amber-200 flex items-center gap-1.5">
+            <button type="button" data-followup-tab="due" onclick="filterFollowupTab('due')" class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 font-bold border border-amber-200 flex items-center gap-1.5">
               <span>Due Now</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px]">4</span>
+              <span id="followup-due-count" class="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-[10px]">0</span>
             </button>
-            <button type="button" onclick="filterFollowupTab('scheduled')" class="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+            <button type="button" data-followup-tab="scheduled" onclick="filterFollowupTab('scheduled')" class="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
               <span>Scheduled</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px]">6</span>
+              <span id="followup-scheduled-count" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px]">0</span>
             </button>
-            <button type="button" onclick="filterFollowupTab('replied')" class="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+            <button type="button" data-followup-tab="replied" onclick="filterFollowupTab('replied')" class="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
               <span>Replied / Revived</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">12</span>
+              <span id="followup-replied-count" class="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">0</span>
             </button>
-            <button type="button" onclick="filterFollowupTab('archive')" class="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
+            <button type="button" data-followup-tab="archive" onclick="filterFollowupTab('archive')" class="px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 flex items-center gap-1.5">
               <span>Archive</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px]">48</span>
+              <span id="followup-archive-count" class="px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[10px]">0</span>
             </button>
           </div>
 
@@ -2038,6 +2043,9 @@
 
       <!-- VIEW 4: INTERVIEW STUDIO & STRIPE PREP DOSSIER (STITCH STRETCH) -->
       <div id="view-interview-studio" class="hidden flex-col gap-6">
+        <!-- Live interview prep generated from the inbox -->
+        <div id="interview-prep-live" class="hidden"></div>
+
         <!-- Studio Banner -->
         <div class="bg-gradient-to-r from-purple-900 via-indigo-900 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-studio-glow">
           <div class="flex items-center gap-4">
