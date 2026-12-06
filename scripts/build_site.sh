@@ -18,6 +18,14 @@ for f in index.html app.js style.css docs.html emails.json; do
   fi
 done
 
+# Static brand assets (logo, favicon) the page loads.
+if [ -d assets ]; then
+  mkdir -p "$OUT/assets"
+  for a in assets/*; do
+    [ -f "$a" ] && cp "$a" "$OUT/assets/"
+  done
+fi
+
 # Never let a local dev or tooling directory ride along.
 find "$OUT" -name '.*' -prune -exec rm -rf {} + 2>/dev/null || true
 
