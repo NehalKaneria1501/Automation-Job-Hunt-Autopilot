@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Hunt Autopilot — API Reference</title>
+  <link rel="icon" href="data:,">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <a href="index.html" class="text-xs font-bold text-indigo-600 hover:underline">&larr; Back to the cockpit</a>
+    <h1 class="mt-4 text-3xl font-black tracking-tight">API Reference</h1>
+    <p class="mt-2 text-sm text-slate-600">
+      These endpoints are served by <code class="font-mono text-indigo-700">python autopilot.py --serve</code>
+      (standard library) and by <code class="font-mono text-indigo-700">python app.py</code> (FastAPI).
+      On a static host such as Netlify the page runs from <code class="font-mono">emails.json</code> in the browser instead.
+    </p>
+
+    <section class="mt-8 space-y-3">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center gap-3"><span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">GET</span><code class="font-mono text-sm">/api/triage</code></div>
+        <p class="mt-2 text-sm text-slate-600">The demo payload: stats, all 20 emails with status, scam reasons, follow-up drafts, <code class="font-mono">asOf</code> and generated interview prep.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center gap-3"><span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">GET</span><code class="font-mono text-sm">/api/emails</code></div>
+        <p class="mt-2 text-sm text-slate-600">The raw sample inbox from <code class="font-mono">emails.json</code>.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center gap-3"><span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">GET</span><code class="font-mono text-sm">/api/db/status</code></div>
+        <p class="mt-2 text-sm text-slate-600">SQLite connection state and record counts.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center gap-3"><span class="text-[10px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">POST</span><code class="font-mono text-sm">/api/rescan</code></div>
+        <p class="mt-2 text-sm text-slate-600">Re-runs the classifier over the stored inbox and returns the new triage payload.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center gap-3"><span class="text-[10px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">POST</span><code class="font-mono text-sm">/api/db/reset</code></div>
+        <p class="mt-2 text-sm text-slate-600">Drops the derived rows and reseeds from <code class="font-mono">emails.json</code>.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center gap-3"><span class="text-[10px] font-black uppercase bg-amber-100 text-amber-800 px-2 py-0.5 rounded">POST</span><code class="font-mono text-sm">/api/chat</code></div>
+        <p class="mt-2 text-sm text-slate-600">Career copilot reply grounded in the current pipeline (<code class="font-mono">{"message": "..."}</code>).</p>
+      </div>
+    </section>
+
+    <p class="mt-8 text-xs text-slate-500">The interactive Swagger UI at <code class="font-mono">/docs</code> is only available when the FastAPI app is running with its dependencies installed.</p>
+  </main>
+</body>
+</html>

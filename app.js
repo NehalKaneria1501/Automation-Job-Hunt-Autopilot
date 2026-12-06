@@ -2129,6 +2129,47 @@ function showToast(message, duration = 3000) {
   }, duration);
 }
 
+/** Alias used by footer/legal links and older markup. */
+function showGlobalToast(message, duration = 3000) {
+  if (typeof showToast === 'function') showToast(message, duration);
+}
+
+/** Toggle the DSA problem bank and the SDLC life-cycle sections. */
+function switchDsaSdlcTab(tab) {
+  const dsa = document.getElementById('section-dsa-content');
+  const sdlc = document.getElementById('section-sdlc-content');
+  const dsaBtn = document.getElementById('tab-btn-dsa');
+  const sdlcBtn = document.getElementById('tab-btn-sdlc');
+  const activeClass = "px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
+  const idleClass = "px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all flex items-center gap-1.5";
+
+  if (dsa) {
+    dsa.classList.toggle('hidden', tab !== 'dsa');
+    dsa.classList.toggle('flex', tab === 'dsa');
+  }
+  if (sdlc) {
+    sdlc.classList.toggle('hidden', tab !== 'sdlc');
+    sdlc.classList.toggle('flex', tab === 'sdlc');
+  }
+  if (dsaBtn) dsaBtn.className = tab === 'dsa' ? activeClass : idleClass;
+  if (sdlcBtn) sdlcBtn.className = tab === 'sdlc' ? activeClass : idleClass;
+
+  if (tab === 'dsa' && typeof renderDsaProblemsTable === 'function') {
+    renderDsaProblemsTable();
+  }
+  if (tab === 'sdlc' && typeof renderSdlcActiveStage === 'function') {
+    renderSdlcActiveStage(typeof activeSdlcStageIndex === 'number' ? activeSdlcStageIndex : 0);
+  }
+}
+
+/** First render of the DSA / SDLC view. */
+function initDsaSdlcView() {
+  if (typeof renderDsaProblemsTable === 'function') renderDsaProblemsTable();
+  if (typeof renderSdlcActiveStage === 'function') {
+    renderSdlcActiveStage(typeof activeSdlcStageIndex === 'number' ? activeSdlcStageIndex : 0);
+  }
+}
+
 /**
  * Trigger Autopilot Ingestion (Re-Scan)
  */

@@ -599,6 +599,8 @@ class AutopilotRequestHandler(SimpleHTTPRequestHandler):
 
         if path == "/":
             self.path = "/index.html"
+        elif path == "/docs":
+            self.path = "/docs.html"
 
         return super().do_GET()
 
