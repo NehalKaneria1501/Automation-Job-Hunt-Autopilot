@@ -18,7 +18,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,6 +29,26 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
+
+      # GitHub Pages occasionally answers "Deployment failed, try again later"
+      # while its deployment service is busy. Keep going and retry once.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Retry deploy to GitHub Pages
+        if: steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        uses: actions/deploy-pages@v4
+
+      - name: Report deployment status
+        if: always()
+        run: |
+          echo "first attempt: ${{ steps.deployment.outcome }}"
+          echo "retry attempt: ${{ steps.deployment_retry.outcome }}"
+          echo "site: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}"
+          if [ "${{ steps.deployment.outcome }}" != "success" ] && [ "${{ steps.deployment_retry.outcome }}" != "success" ]; then
+            echo "::error::GitHub Pages deployment failed twice; check the Pages settings and the run logs."
+            exit 1
+          fi
