@@ -7,3 +7,6 @@ node_modules/
 .netlify/
 .firebase/
 firebase-debug.log
+
+# Build output for Firebase Hosting / Pages
+dist/
