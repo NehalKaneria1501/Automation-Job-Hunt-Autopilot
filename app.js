@@ -791,7 +791,7 @@ function updateKPIs() {
 
   const asOfText = triageMeta.asOfLabel || formatAsOf(triageMeta.asOf) || 'n/a';
   safeSetText('asof-badge', `Sample inbox \u00b7 today = ${asOfText}`);
-  safeSetText('followup-asof', `7-day rule evaluated as of ${asOfText}.`);
+  safeSetText('followup-asof', `As of ${asOfText}`);
   const buckets = { due: 0, scheduled: 0, replied: 0, archive: 0 };
   allEmails.forEach(e => {
     if (!e.followUpDue) return;
@@ -902,22 +902,22 @@ function renderKanban() {
     if (item.evaluatedStatus === 'applied') {
       card.className = "p-4 rounded-xl bg-white border border-slate-200/80 shadow-[0_1px_3px_0_rgba(15,23,42,0.05)] hover:shadow-md hover:border-indigo-300 transition-all cursor-pointer flex flex-col gap-2 group";
       let followUpNotice = item.followUpDue 
-        ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-300">
-             <i data-lucide="clock" class="w-3 h-3"></i> ${item.daysAgo}d ago • Follow-up Due
+        ? `<span class="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-300 whitespace-nowrap">
+             <i data-lucide="clock" class="w-2.5 h-2.5"></i> ${item.daysAgo}d • due
            </span>`
         : `<span class="text-[11px] text-slate-400 font-mono">${item.daysAgo === 0 ? 'Today' : item.daysAgo + 'd ago'}</span>`;
 
       card.innerHTML = `
         <div class="flex items-start justify-between gap-1">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">${item.company}</span>
+            <span class="block max-w-[150px] truncate text-[10px] font-extrabold tracking-wide text-indigo-600" title="${item.company}">${item.company}</span>
             <h4 class="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">${item.role}</h4>
           </div>
-          <span class="text-[10px] text-slate-400 font-mono">${item.date}</span>
+          <span class="text-[9px] text-slate-400 font-mono whitespace-nowrap">${item.date}</span>
         </div>
         <p class="text-xs text-slate-500 line-clamp-2">${item.subject}</p>
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between mt-auto">
-          <span class="text-[10px] font-mono text-slate-600 font-semibold">${item.salary || 'Competitive'}</span>
+          <span class="text-[10px] font-mono text-slate-600 font-semibold whitespace-nowrap">${item.salary || 'Competitive'}</span>
           ${followUpNotice}
         </div>
         <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-50">
@@ -937,7 +937,7 @@ function renderKanban() {
             </span>
             <h4 class="text-xs font-black text-slate-900 group-hover:text-indigo-600 transition-colors mt-1">${item.company} — ${item.role}</h4>
           </div>
-          <span class="text-[10px] text-slate-400 font-mono">${item.date}</span>
+          <span class="text-[9px] text-slate-400 font-mono whitespace-nowrap">${item.date}</span>
         </div>
         <p class="text-xs text-slate-600 line-clamp-2 font-medium">${item.subject}</p>
         <div class="pt-2 border-t border-indigo-100 flex items-center justify-between mt-auto">
@@ -958,10 +958,10 @@ function renderKanban() {
             </span>
             <h4 class="text-xs font-black text-slate-900 group-hover:text-emerald-700 transition-colors mt-1">${item.company}</h4>
           </div>
-          <span class="text-[10px] text-slate-400 font-mono">${item.date}</span>
+          <span class="text-[9px] text-slate-400 font-mono whitespace-nowrap">${item.date}</span>
         </div>
         <p class="text-xs font-bold text-slate-800">${item.role}</p>
-        <div class="p-2.5 bg-emerald-100/70 rounded-lg text-emerald-900 font-mono font-bold text-xs mt-1">
+        <div class="p-2.5 bg-emerald-100/70 rounded-lg text-emerald-900 font-mono font-bold text-[11px] leading-snug mt-1 break-words">
           ${item.salary}
         </div>
         <div class="flex items-center justify-between pt-2 border-t border-emerald-200">
@@ -981,10 +981,10 @@ function renderKanban() {
       card.innerHTML = `
         <div class="flex items-start justify-between gap-1">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.company}</span>
+            <span class="block max-w-[150px] truncate text-[10px] font-bold tracking-wide text-slate-500" title="${item.company}">${item.company}</span>
             <h4 class="text-xs font-bold text-slate-700 group-hover:text-slate-900 transition-colors">${item.role}</h4>
           </div>
-          <span class="text-[10px] text-slate-400 font-mono">${item.daysAgo}d ago</span>
+          <span class="text-[9px] text-slate-400 font-mono whitespace-nowrap">${item.daysAgo}d ago</span>
         </div>
         <p class="text-[11px] text-slate-400 line-clamp-1 italic">Role filled / Other candidates selected</p>
         <div class="pt-2 border-t border-slate-100 flex items-center justify-between mt-auto">
