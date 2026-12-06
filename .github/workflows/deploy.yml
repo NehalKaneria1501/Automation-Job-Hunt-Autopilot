@@ -9,16 +9,14 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -30,12 +28,24 @@ jobs:
         with:
           path: '.'
 
-      # GitHub Pages occasionally answers "Deployment failed, try again later"
-      # while its deployment service is busy. Keep going and retry once.
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub Pages intermittently answers "Deployment failed, try again later"
+      # or cannot see the artifact it was just handed. Neither is a code problem,
+      # so give it a second look before failing the build.
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
+
+      - name: Wait for the Pages API to settle
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
 
       - name: Retry deploy to GitHub Pages
         if: steps.deployment.outcome == 'failure'
