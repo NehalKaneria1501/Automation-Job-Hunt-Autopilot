@@ -1,6 +1,6 @@
 # 🚀 Job Hunt Autopilot — Executive Career Cockpit & AI Copilot
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/5f2bf3c7-fb1c-4b36-a19e-e3cf150ad975/deploy-status)](https://job-hunt-autopilot.netlify.app/)
+[![Deploy static content to Pages](https://github.com/NehalKaneria1501/Automation-Job-Hunt-Autopilot/actions/workflows/deploy.yml/badge.svg)](https://github.com/NehalKaneria1501/Automation-Job-Hunt-Autopilot/actions/workflows/deploy.yml)
 [![Firebase](https://img.shields.io/badge/Firebase-AI%20Logic%20%7C%20Firestore-FFCA28?logo=firebase&logoColor=black)](https://console.firebase.google.com/project/job-hunt-autopilot-16ebb/overview)
 [![Razorpay](https://img.shields.io/badge/Razorpay-Payment%20Gateway-02042B?logo=razorpay&logoColor=blue)](https://razorpay.com)
 [![DocuSign](https://img.shields.io/badge/DocuSign-Offer%20Signing-21409A?logo=docusign&logoColor=white)](https://docusign.com)
@@ -8,7 +8,7 @@
 
 An enterprise-grade autonomous inbound email triage, security quarantine, and executive career accelerator cockpit designed for senior engineering talent, tech leads, and candidates navigating career transitions.
 
-🌐 **Live Production App:** [https://job-hunt-autopilot.netlify.app/](https://job-hunt-autopilot.netlify.app/)
+🌐 **Live Production App:** [https://nehalkaneria1501.github.io/Automation-Job-Hunt-Autopilot/](https://nehalkaneria1501.github.io/Automation-Job-Hunt-Autopilot/)
 
 ---
 
