@@ -744,7 +744,36 @@ function renderAll() {
   renderInboxTable();
   renderIngestLog();
   renderInterviewPrep();
+  syncCopilotChips();
   if (typeof renderMncHub === 'function') renderMncHub();
+}
+
+/**
+ * Keep the copilot's quick-prompt chips in step with the triaged inbox
+ * instead of hardcoding companies that are not in the fixture.
+ */
+function syncCopilotChips() {
+  const clean = (allEmails || []).filter(e => !e.isScam);
+  const interview = clean.find(e => e.evaluatedStatus === 'interview');
+  const offer = clean.find(e => e.evaluatedStatus === 'offer');
+  const due = clean
+    .filter(e => e.followUpDue)
+    .sort((a, b) => (b.daysAgo || 0) - (a.daysAgo || 0))[0];
+
+  const setChip = (id, icon, label, prompt) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = '';
+    const ic = document.createElement('span');
+    ic.textContent = icon;
+    el.appendChild(ic);
+    el.appendChild(document.createTextNode(' ' + label));
+    el.onclick = () => sendQuickPrompt(prompt);
+  };
+
+  if (interview) setChip('chip-interview', '🎙️', `Prep ${interview.company}`, `Prep me for my ${interview.company} interview`);
+  if (due) setChip('chip-followup', '✍️', `${due.company} Nudge`, `Draft a follow-up for ${due.company}`);
+  if (offer) setChip('chip-offer', '💰', `${offer.company} Offer`, `Evaluate the ${offer.company} offer`);
 }
 
 /**

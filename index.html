@@ -6713,17 +6713,17 @@
         <button type="button" onclick="sendQuickPrompt('Give me a pipeline briefing')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
           <span>📊</span> Pipeline Briefing
         </button>
-        <button type="button" onclick="sendQuickPrompt('Prep me for Stripe Round 2')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
-          <span>🎙️</span> Prep Stripe
+        <button type="button" id="chip-interview" onclick="sendQuickPrompt('Prep me for my next interview')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
+          <span>🎙️</span> Interview Prep
         </button>
-        <button type="button" onclick="sendQuickPrompt('Why was Apex Global flagged as a scam?')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
+        <button type="button" id="chip-scam" onclick="sendQuickPrompt('Show me the quarantined fake offers')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
           <span>🛡️</span> Scam Radar
         </button>
-        <button type="button" onclick="sendQuickPrompt('Draft a follow-up for Figma')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
-          <span>✍️</span> Figma Nudge
+        <button type="button" id="chip-followup" onclick="sendQuickPrompt('Draft a follow-up')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
+          <span>✍️</span> Follow-up Draft
         </button>
-        <button type="button" onclick="sendQuickPrompt('Evaluate Datadog offer')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
-          <span>💰</span> Datadog $300k
+        <button type="button" id="chip-offer" onclick="sendQuickPrompt('Evaluate the offer')" class="px-2.5 py-1 rounded-full bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-[11px] font-semibold text-slate-700 hover:text-indigo-700 whitespace-nowrap transition-all shadow-xs flex items-center gap-1">
+          <span>💰</span> Offer Review
         </button>
       </div>
 
@@ -7616,7 +7616,7 @@
           },
           systemInstruction: {
             parts: [{
-              text: "You are the AI Career Copilot for Job Hunt Autopilot (Alex Chen, Staff Architect). You provide elite FAANG-tier advice on systems architecture, interview loops (e.g. Stripe Round 2), resume optimization, offer evaluation (e.g. Datadog $300k TC), DSA solutions in Python & JavaScript, and recruitment scam forensic detection."
+              text: "You are the AI Career Copilot for Job Hunt Autopilot (Alex Chen, Staff Architect). You provide elite FAANG-tier advice on systems architecture, interview loops, resume optimization, offer evaluation, DSA solutions in Python & JavaScript, and recruitment scam forensic detection. Only cite companies, roles, dates and numbers that appear in the connected inbox; never invent an employer, interviewer or compensation figure."
             }]
           }
         });
