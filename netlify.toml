@@ -1,15 +1,28 @@
 # Netlify Configuration for Job Hunt Autopilot
 # Project: job-hunt-autopilot (https://app.netlify.com/projects/job-hunt-autopilot/overview)
 
+# Publish the same files GitHub Pages serves: scripts/build_site.sh copies
+# only what the page loads (index.html, app.js, style.css, docs.html,
+# emails.json, assets/) into dist/. The Python service, Firebase functions,
+# rules and config stay out of the public site.
 [build]
-  publish = "."
-  command = ""
+  command = "sh scripts/build_site.sh dist"
+  publish = "dist"
 
-# Single Page Application (SPA) catch-all routing
+# Serve pages exactly as written, the way GitHub Pages does: no link
+# rewriting (docs.html -> /docs) and no pretty-URL redirects.
+[build.processing]
+  skip_processing = true
+[build.processing.html]
+  pretty_urls = false
+
+# Single Page Application fallback: unknown paths load the cockpit.
+# Real files (app.js, assets/...) are served first because force is off.
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+  force = false
 
 # Security and Cache Headers
 [[headers]]
